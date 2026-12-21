@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strings in C — Brown Study Deck | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --b-50: #fdf8f4;
+      --b-100: #f5ebe0;
+      --b-200: #e6ccb2;
+      --b-500: #9c6644;
+      --b-600: #7f5539;
+      --b-700: #6f4518;
+      --b-900: #432818;
+      --ink: #23140b;
+      --muted: #6f4518;
+      --surface: #ffffff;
+      --border: #ddb892;
+      --code-bg: #2b170c;
+      --code-ink: #f5ebe0;
+      --term-bg: #120d0a;
+      --term-ink: #fdf8f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, #f5ebe0 0%, #fdf8f4 52%, #e6ccb2 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(111, 69, 24, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Sticky Topbar: Save PDF on the left, reduced nav topics */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--b-600), var(--b-900));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(67, 40, 24, 0.25);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--b-900);
+      font-size: 1.05rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--b-50);
+      color: var(--b-900);
+    }
+
+    .nav-pills a:hover { background: var(--b-100); }
+
+    .feed {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero / Cover Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(67, 40, 24, 0.09);
+    }
+
+    .cover {
+      background: linear-gradient(130deg, #9c6644 0%, #7f5539 55%, #432818 100%);
+      padding: 28px 26px 24px;
+      color: #fff;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cover-tag {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #ffffff;
+      color: var(--b-900);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cover h1 { font-size: 1.72rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .cover p { font-size: 0.94rem; opacity: 0.95; }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(90deg, var(--b-700), var(--b-500));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(67, 40, 24, 0.18);
+    }
+
+    /* Study Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(67, 40, 24, 0.07);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 800; color: var(--b-900); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .chip {
+      background: var(--b-100);
+      color: var(--b-900);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .mini-box {
+      background: var(--b-50);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 { font-size: 0.96rem; font-weight: 800; color: var(--b-700); margin-bottom: 6px; }
+    .copy, li { font-size: 0.92rem; line-height: 1.62; color: var(--ink); }
+    ul { padding-left: 18px; margin-top: 4px; }
+    li { margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--b-100);
+      color: var(--b-900);
+      font-weight: 800;
+    }
+
+    .label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--b-700);
+      margin: 9px 0 4px;
+    }
+
+    .syntax-box {
+      background: var(--b-50);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--b-600);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--b-900);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-left: 4px solid var(--b-500);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--b-100);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--b-700);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(111, 69, 24, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .card, .hero-card, .section-banner { break-inside: avoid; box-shadow: none !important; }
+      .cover, .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.code-block {
+        background: #f5ebe0 !important;
+        color: #432818 !important;
+        border: 1px solid #7f5539 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre.out-block {
+        background: #120d0a !important;
+        color: #fdf8f4 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR: Save PDF on the left + reduced nav topics -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">MochaDeck • C Strings</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#programs">Programs</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- COVER -->
+    <section class="hero-card">
+      <div class="cover">
+        <div class="cover-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="cover-tag">NEB CLASS 11 • C PROGRAMMING • © Bhabishek Dulal</span>
+        </div>
+        <h1>Strings in C — Brown Study Deck</h1>
+        <p>Bhabishek Dulal • St. Lawrence College • String Theory, Functions, Table of Strings &amp; All 15 Programs</p>
+      </div>
+    </section>
+
+    <!-- THEORY -->
+    <article class="card" id="theory">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. String Declaration, Initialization &amp; Table of Strings</div>
+          <div class="card-meta">Core C Reader Notes • Exam Important</div>
+        </div>
+        <span class="chip">Pages 1–5</span>
+      </div>
+      <p class="copy">A string in C is a null-terminated sequence of characters (<code>'\0'</code>) stored as a character array.</p>
+      <div class="two-col">
+        <div class="mini-box">
+          <h3>Declaration &amp; Initialization</h3>
+          <ul>
+            <li>Declaration: <code>char str[10];</code></li>
+            <li>String literal: <code>char str[] = "Hello";</code></li>
+            <li>Char array: <code>char str[6] = {'H','e','l','l','o','\0'};</code></li>
+            <li>Partial init: <code>char str[10] = "Hello";</code></li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>Table of Strings (2D Char Array)</h3>
+          <p class="copy">Syntax: <code>char string_name[ARRAYSIZE][CHARACTERSIZE];</code></p>
+          <p class="copy" style="margin-top:6px;">Used to store multiple strings such as names, menus, or student lists.</p>
+        </div>
+      </div>
+
+      <div class="label">String Handling Functions (&lt;string.h&gt;)</div>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>strlen()</code></td><td><code>strlen(str)</code></td><td>Returns string length.</td></tr>
+          <tr><td><code>strcpy()</code></td><td><code>strcpy(dest, src)</code></td><td>Copies <code>src</code> into <code>dest</code>.</td></tr>
+          <tr><td><code>strcat()</code></td><td><code>strcat(dest, src)</code></td><td>Appends <code>src</code> to <code>dest</code>.</td></tr>
+          <tr><td><code>strcmp()</code></td><td><code>strcmp(str1, str2)</code></td><td>Compares two strings (0 if equal).</td></tr>
+          <tr><td><code>strrev()</code></td><td><code>strrev(str)</code></td><td>Reverses the string.</td></tr>
+          <tr><td><code>strupr()</code></td><td><code>strupr(str)</code></td><td>Converts characters to uppercase.</td></tr>
+          <tr><td><code>strlwr()</code></td><td><code>strlwr(str)</code></td><td>Converts characters to lowercase.</td></tr>
+        </tbody>
+      </table>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory</span></div>
+    </article>
+
+    <!-- PROGRAMS BANNER -->
+    <div class="section-banner" id="programs">
+      <span>String C Programs (1–15)</span>
+      <span>Exact PDF Code &amp; Outputs</span>
+    </div>
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">1. Input a String from a User and Display It</div><span class="chip">Page 6</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main(void) {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    printf("You entered: %s\n", str);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\string.exe
+Enter a string: BHABISHEK
+You entered: BHABISHEK
+Process exited after 8.401 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 1</span></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">2. Length of a String Without Built-in Function</div><span class="chip">Page 7</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main(void) {
+    char str[100];
+    int length = 0;
+    printf("Enter a string: ");
+    gets(str);
+    while (str[length] != '\0') {
+        length++;
+    }
+    printf("Length of the string: %d\n", length);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\stringwithoutbuiltin.exe
+Enter a string: LEOMESSI
+Length of the string: 8
+Process exited after 14.66 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 2</span></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">3. Reverse a String Without Built-in Function</div><span class="chip">Page 8</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main(void) {
+    char str[100], reverse[100];
+    int length = 0, i;
+    printf("Enter a string: ");
+    gets(str);
+    while (str[length] != '\0') {
+        length++;
+    }
+    for (i = 0; i &lt; length; i++) {
+        reverse[i] = str[length - 1 - i];
+    }
+    reverse[length] = '\0';
+    printf("Reversed string: %s\n", reverse);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\reversewithoutbuiltin.exe
+Enter a string: LEOMESSI
+Reversed string: ISSEMOEL
+Process exited after 19.6 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 3</span></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">4. Concatenate Two Strings Without Built-in Function</div><span class="chip">Page 9</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main(void) {
+    char str1[100], str2[100], result[200];
+    int i = 0, j = 0;
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    while (str1[i] != '\0') {
+        result[j] = str1[i];
+        i++; j++;
+    }
+    i = 0;
+    while (str2[i] != '\0') {
+        result[j] = str2[i];
+        i++; j++;
+    }
+    result[j] = '\0';
+    printf("Concatenated string: %s\n", result);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\concatWOB.exe
+Enter first string: LEO
+Enter second string: MESSI
+Concatenated string: LEOMESSI
+Process exited after 10.73 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 4</span></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">5. Demonstrate strupr() and strlwr()</div><span class="chip">Page 10</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    printf("Uppercase string: %s\n", strupr(str));
+    printf("Lowercase string: %s\n", strlwr(str));
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\UPRANDLWR.exe
+Enter a string: LeOmEsSi
+Uppercase string: LEOMESSI
+Lowercase string: leomessi
+Process exited after 26.65 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 5</span></div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">6. Demonstrate strlen()</div><span class="chip">Page 11</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    int length = strlen(str);
+    printf("Length of the string: %d\n", length);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\lengthWB.exe
+Enter a string: MESSIARGENTINA
+Length of the string: 14
+Process exited after 20.01 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 6</span></div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">7. Demonstrate strcmp()</div><span class="chip">Page 12</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    if (strcmp(str1, str2) == 0) {
+        printf("Strings are equal.\n");
+    } else {
+        printf("Strings are not equal.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\strcmp.exe
+Enter first string: BHABISHEK
+Enter second string: MESSI
+Strings are not equal.
+Process exited after 8.087 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 7</span></div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">8. Demonstrate strcpy()</div><span class="chip">Page 13</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char src[100], dest[100];
+    printf("Enter source string: ");
+    gets(src);
+    strcpy(dest, src);
+    printf("Copied string: %s\n", dest);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\strcpy.exe
+Enter source string: MESSI
+Copied string: MESSI
+Process exited after 7.371 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 8</span></div>
+    </article>
+
+    <!-- 9 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">9. Demonstrate strcat()</div><span class="chip">Page 14</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    gets(str1);
+    printf("Enter second string: ");
+    gets(str2);
+    strcat(str1, str2);
+    printf("Concatenated string: %s\n", str1);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\strcat,c.exe
+Enter first string: LEO
+Enter second string: MESSI
+Concatenated string: LEOMESSI
+Process exited after 4.911 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 9</span></div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">10. Demonstrate strrev()</div><span class="chip">Page 15</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str[100];
+    printf("Enter a string: ");
+    gets(str);
+    strrev(str);
+    printf("Reversed string: %s\n", str);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\strrev.exe
+Enter a string: ISSEM
+Reversed string: MESSI
+Process exited after 12.52 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 10</span></div>
+    </article>
+
+    <!-- 11 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">11. Check if a String is Palindrome</div><span class="chip">Page 16</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str[100], reverse[100];
+    printf("Enter a string: ");
+    gets(str);
+    strupr(str);
+    strcpy(reverse, str);
+    strrev(reverse);
+    if (strcmp(str, reverse) == 0) {
+        printf("The string is a palindrome.\n");
+    } else {
+        printf("The string is not a palindrome.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\stringpalindrome.exe
+Enter a string: MOM
+The string is a palindrome.
+Process exited after 6.852 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 11</span></div>
+    </article>
+
+    <!-- 12 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">12. Read 10 Strings and Display Them</div><span class="chip">Page 17</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main(void) {
+    char strings[10][100];
+    int i;
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter string %d: ", i + 1);
+        gets(strings[i]);
+    }
+    printf("\nEntered strings:\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("%s\n", strings[i]);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\10strings.exe
+Inputs: Messi, Molina, MacAllister, EmiMartinez, Lautaro, Otamendi, DiMaria, Alvarez, EnzoFernandez, RodrigoDePaul
+Entered strings:
+Messi
+Molina
+MacAllister
+EmiMartinez
+Lautaro
+Otamendi
+DiMaria
+Alvarez
+EnzoFernandez
+RodrigoDePaul</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 12</span></div>
+    </article>
+
+    <!-- 13 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">13. Read 10 Student Names and Sort Alphabetically</div><span class="chip">Page 18</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char names[10][100], temp[100];
+    int i, j;
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter name of student %d: ", i + 1);
+        gets(names[i]);
+    }
+    for (i = 0; i &lt; 9; i++) {
+        for (j = i + 1; j &lt; 10; j++) {
+            if (strcmp(names[i], names[j]) &gt; 0) {
+                strcpy(temp, names[i]);
+                strcpy(names[i], names[j]);
+                strcpy(names[j], temp);
+            }
+        }
+    }
+    printf("\nSorted names:\n");
+    for (i = 0; i &lt; 10; i++) printf("%s\n", names[i]);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Sorted names:
+ARAUJO
+BALDE
+DE JONG
+KOUNDE
+MARTINEZ
+OLMO
+PEDRI
+RAPHINHA
+SZCZESNY
+YAMAL</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 13</span></div>
+    </article>
+
+    <!-- 14 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">14. Search a String from a Set of Strings</div><span class="chip">Page 19</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char strings[5][100], search[100];
+    int i, found = 0;
+    for (i = 0; i &lt; 5; i++) {
+        printf("Enter string %d: ", i + 1);
+        gets(strings[i]);
+    }
+    printf("Enter string to search: ");
+    gets(search);
+    for (i = 0; i &lt; 5; i++) {
+        if (strcmp(strings[i], search) == 0) {
+            found = 1;
+            break;
+        }
+    }
+    if (found) printf("String found at position %d.\n", i + 1);
+    else printf("String not found.\n");
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\strfound.exe
+Strings: Messi, Suarez, Neymar, Iniesta, Xavi | Search: Messi
+String found at position 1.</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 14</span></div>
+    </article>
+
+    <!-- 15 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">15. Count Digits, Vowels, Consonants, Spaces &amp; Others</div><span class="chip">Pages 20–21</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char str[100];
+    int digits = 0, vowels = 0, consonants = 0, spaces = 0, others = 0, i;
+    printf("Enter a line of text: ");
+    gets(str);
+    int length = strlen(str);
+    strupr(str);
+    for (i = 0; i &lt; length; i++) {
+        if (str[i] &gt;= '0' &amp;&amp; str[i] &lt;= '9') digits++;
+        else if (str[i]=='A'||str[i]=='E'||str[i]=='I'||str[i]=='O'||str[i]=='U') vowels++;
+        else if (str[i] &gt;= 'A' &amp;&amp; str[i] &lt;= 'Z') consonants++;
+        else if (str[i] == ' ') spaces++;
+        else others++;
+    }
+    printf("Digits: %d\nVowels: %d\nConsonants: %d\nWhite spaces: %d\nOther characters: %d\n",
+           digits, vowels, consonants, spaces, others);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\VCWO.exe
+Enter a line of text: Messi TheGoat: 10 is his fav num!
+Digits: 2
+Vowels: 9
+Consonants: 14
+White spaces: 4
+Other characters: 2</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 15</span></div>
+    </article>
+  </main>
+</body>
+</html>
