@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 NEB Very Important: MySQL &amp; SQL Study Deck — © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-a: #f0f9ff;
+      --bg-grad-b: #f5f3ff;
+      --bg-grad-c: #fdf2f8;
+      --ink: #0f172a;
+      --muted: #475569;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --term-bg: #0b1120;
+      --term-border: #1e293b;
+      --term-ink: #e2e8f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(145deg, var(--bg-grad-a) 0%, var(--bg-grad-b) 52%, var(--bg-grad-c) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 18px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-fixed {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.2rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: rgba(79, 70, 229, 0.055);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1000;
+      user-select: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toolbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 26px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .toolbar h1 { font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+    .toolbar p { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .slide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 38px;
+      margin-bottom: 28px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber), var(--rose));
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #4338ca 58%, #9d174d 100%);
+      color: #fff;
+      border: none;
+      padding: 46px 40px;
+    }
+
+    .hero::before { background: linear-gradient(90deg, #99f6e4, #c7d2fe, #fde68a, #fecdd3); }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      margin-right: 6px;
+    }
+
+    .pill-teal { background: var(--teal-soft); color: #115e59; }
+    .pill-indigo { background: var(--indigo-soft); color: #3730a3; }
+    .pill-amber { background: var(--amber-soft); color: #92400e; }
+    .pill-rose { background: var(--rose-soft); color: #9f1239; }
+    .hero .pill { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .hero .pill-vvi { background: #fde68a; color: #78350f; border: none; }
+
+    .hero h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; }
+    .hero .sub { font-size: 1.05rem; opacity: 0.94; margin-bottom: 24px; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    h2.section-title { font-size: 1.42rem; font-weight: 800; margin-bottom: 14px; color: var(--ink); }
+    h3 { font-size: 1.05rem; font-weight: 700; margin: 16px 0 6px; color: var(--indigo); }
+    p, li { font-size: 0.96rem; line-height: 1.65; color: #1e293b; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 5px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+
+    .info-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .q-block {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .q-block:first-of-type { border-top: none; padding-top: 0; margin-top: 6px; }
+
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    pre.sql-box {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    pre.term-box {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border: 1px solid var(--term-border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .slide-foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hero .slide-foot { border-top-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 760px) {
+      .two-col { grid-template-columns: 1fr; }
+      .slide { padding: 24px 18px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .toolbar, .watermark-fixed { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      .container { max-width: 100% !important; overflow: visible !important; }
+      .slide {
+        position: static !important;
+        overflow: visible !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        margin-bottom: 14px !important;
+      }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.sql-box {
+        background: #eef2ff !important;
+        color: #1e1b4b !important;
+        border-color: #6366f1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre.term-box {
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        border-color: #0d9488 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-fixed">© Bhabishek Dulal</div>
+
+  <div class="container">
+    <div class="toolbar">
+      <div>
+        <h1>Class 12 NEB Very Important: MySQL &amp; SQL</h1>
+        <p>NEB Board Exam Preparation • Commands &amp; Exact MariaDB Outputs</p>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="window.print()">Export / Save PDF</button>
+        <a class="btn-secondary" href="#ddl">DDL</a>
+        <a class="btn-secondary" href="#dml">DML</a>
+      </div>
+    </div>
+
+    <!-- INTRO / OVERVIEW -->
+    <section class="slide hero">
+      <span class="pill pill-vvi">★ Class 12 NEB Very Important</span>
+      <span class="pill">Board Exam Revision</span>
+      <h2>MySQL &amp; SQL Master Deck</h2>
+      <p class="sub">Schema commands, queries, and real MariaDB shell outputs in one clean Class 12 NEB revision set.</p>
+      <div class="chip-row">
+        <span class="chip">DBMS &amp; RDBMS</span>
+        <span class="chip">XAMPP &amp; MariaDB</span>
+        <span class="chip">DDL Operations</span>
+        <span class="chip">DML &amp; Filtering</span>
+      </div>
+      <div class="slide-foot">
+        <span>© Bhabishek Dulal</span>
+        <span>Class 12 NEB • VVI</span>
+      </div>
+    </section>
+
+    <!-- THEORY: DBMS, SQL, MYSQL -->
+    <section class="slide">
+      <span class="pill pill-teal">Concepts</span>
+      <span class="pill pill-amber">NEB Important</span>
+      <h2 class="section-title">DBMS, SQL &amp; MySQL</h2>
+      <div class="info-card">
+        <h3>DBMS (Database Management System)</h3>
+        <p>Software that creates, maintains, and queries structured data with integrity and access control.</p>
+        <ul>
+          <li>Core functions: storage, retrieval, backup, security, concurrency control, and constraints.</li>
+          <li>RDBMS organizes records into relational tables of rows and columns.</li>
+        </ul>
+      </div>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>SQL</h3>
+          <p>Declarative language for defining schemas and querying or modifying relational data.</p>
+          <p style="margin-top:8px;"><strong>Used by:</strong> DBAs, backend developers, analysts.</p>
+        </div>
+        <div class="info-card">
+          <h3>MySQL</h3>
+          <p>Open-source RDBMS widely paired with Apache and PHP/Python/Perl.</p>
+          <p style="margin-top:8px;"><strong>Alternatives:</strong> PostgreSQL, Oracle Database, SQL Server.</p>
+        </div>
+      </div>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>Concepts</span></div>
+    </section>
+
+    <!-- DDL & DML + XAMPP -->
+    <section class="slide">
+      <span class="pill pill-indigo">Toolkit &amp; Setup</span>
+      <span class="pill pill-amber">Class 12 NEB VVI</span>
+      <h2 class="section-title">DDL, DML, Data Types &amp; XAMPP Shell</h2>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>DDL (Structure)</h3>
+          <ul>
+            <li><code>CREATE</code> — build database, table, index, or view.</li>
+            <li><code>ALTER</code> — reshape an existing object.</li>
+            <li><code>DROP</code> — remove a database object.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>DML (Records)</h3>
+          <ul>
+            <li><code>SELECT</code> — read matching rows.</li>
+            <li><code>INSERT</code> — add new rows.</li>
+            <li><code>UPDATE</code> — modify existing rows.</li>
+            <li><code>DELETE</code> — remove specific rows.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-card" style="margin-top:16px;">
+        <h3>Types &amp; Local Launch</h3>
+        <p>Common types: <code>CHAR(size)</code>, <code>VARCHAR(size)</code>, <code>INT(size)</code>, <code>DECIMAL(size,d)</code>, <code>DATE</code>. Start <strong>MySQL</strong> in XAMPP, open <strong>Shell</strong>, and run <code>mysql -u root -p</code>.</p>
+      </div>
+      <div class="label">MariaDB Shell Output</div>
+      <pre class="term-box">Setting environment for using XAMPP for Windows.
+Pc@DESKTOP-72NBS8V c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 11
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+MariaDB [(none)]&gt;</pre>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>Setup</span></div>
+    </section>
+
+    <!-- DDL 1–6 -->
+    <section class="slide" id="ddl">
+      <span class="pill pill-amber">DDL • Part 1</span>
+      <span class="pill pill-rose">Very Important</span>
+      <h2 class="section-title">Databases &amp; Table Creation</h2>
+
+      <div class="q-block">
+        <h3>Create Databases (<code>bhabishek</code> &amp; <code>dulal</code>)</h3>
+        <div class="label">Query</div>
+        <pre class="sql-box">CREATE DATABASE bhabishek;</pre>
+        <div class="label">Output</div>
+        <pre class="term-box">MariaDB [(none)]&gt; CREATE DATABASE bhabishek;
+Query OK, 1 row affected (0.002 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>List Databases</h3>
+        <pre class="sql-box">SHOW DATABASES;</pre>
+        <pre class="term-box">MariaDB [(none)]&gt; SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| bhabishek          |
+| dulal              |
+| information_schema |
+| messi              |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+8 rows in set (0.172 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Drop <code>dulal</code> &amp; Switch to <code>bhabishek</code></h3>
+        <pre class="sql-box">DROP DATABASE dulal;
+USE bhabishek;</pre>
+        <pre class="term-box">MariaDB [(none)]&gt; DROP DATABASE dulal;
+Query OK,  rows affected (0.003 sec)
+MariaDB [(none)]&gt; USE bhabishek;
+Database changed
+MariaDB [bhabishek] &gt;</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Create <code>Students</code> &amp; <code>book</code> Tables</h3>
+        <pre class="sql-box">CREATE TABLE Students (
+  student_id INT PRIMARY KEY,
+  student_name VARCHAR(100),
+  level VARCHAR(50),
+  gender CHAR(1),
+  contact VARCHAR(15)
+);
+
+CREATE TABLE book (
+  book_id INT PRIMARY KEY,
+  book_name VARCHAR(255),
+  author_name VARCHAR(100)
+);</pre>
+        <pre class="term-box">MariaDB [bhabishek]&gt; CREATE TABLE Students (...);
+Query OK,  rows affected (1.803 sec)
+MariaDB [bhabishek]&gt; CREATE TABLE book (...);
+Query OK,  rows affected (0.672 sec)</pre>
+      </div>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>DDL 1</span></div>
+    </section>
+
+    <!-- DDL 7–15 -->
+    <section class="slide">
+      <span class="pill pill-amber">DDL • Part 2</span>
+      <span class="pill pill-rose">Very Important</span>
+      <h2 class="section-title">Inspecting, Altering &amp; Dropping Tables</h2>
+
+      <div class="q-block">
+        <h3>Show Tables &amp; Describe <code>book</code></h3>
+        <pre class="sql-box">SHOW TABLES;
+DESCRIBE book;</pre>
+        <pre class="term-box">MariaDB [bhabishek]&gt; SHOW TABLES;
++---------------------+
+| Tables_in_bhabishek |
++---------------------+
+| book                |
+| students            |
++---------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [bhabishek]&gt; DESCRIBE book;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| book_id     | int(11)      | NO   | PRI | NULL    |       |
+| book_name   | varchar(255) | YES  |     | NULL    |       |
+| author_name | varchar(100) | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+3 rows in set (0.571 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Add <code>price</code>, Modify to <code>DECIMAL(5,2)</code>, Rename <code>author_name</code> → <code>author</code></h3>
+        <pre class="sql-box">ALTER TABLE book ADD COLUMN price INT;
+ALTER TABLE book MODIFY COLUMN price DECIMAL(5,2);
+ALTER TABLE book CHANGE COLUMN author_name author VARCHAR(100);</pre>
+        <pre class="term-box">MariaDB [bhabishek] &gt; ALTER TABLE book ADD COLUMN price INT;
+Query OK,  rows affected (0.184 sec)
+MariaDB [bhabishek]&gt; ALTER TABLE book MODIFY COLUMN price DECIMAL(5,2);
+Query OK,  rows affected (1.247 sec)
+MariaDB [bhabishek]&gt; ALTER TABLE book CHANGE COLUMN author_name author VARCHAR(100);
+Query OK,  rows affected (0.101 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Rename Table/Column, Drop <code>level</code>, Create &amp; Drop <code>abc</code></h3>
+        <pre class="sql-box">RENAME TABLE students TO student;
+ALTER TABLE student CHANGE COLUMN student_name name VARCHAR(100);
+ALTER TABLE student DROP COLUMN level;
+CREATE TABLE abc (id INT PRIMARY KEY, test_field VARCHAR(50));
+DROP TABLE abc;</pre>
+        <pre class="term-box">MariaDB [bhabishek] &gt; RENAME TABLE students TO student;
+Query OK,  rows affected (0.321 sec)
+MariaDB [bhabishek]&gt; ALTER TABLE student CHANGE COLUMN student_name name VARCHAR(100);
+Query OK,  rows affected (0.121 sec)
+MariaDB [bhabishek]&gt; ALTER TABLE student DROP COLUMN level;
+Query OK,  rows affected (0.137 sec)
+MariaDB [bhabishek] &gt; CREATE TABLE abc (...);
+Query OK,  rows affected (0.186 sec)
+MariaDB [bhabishek]&gt; DROP TABLE abc;
+Query OK,  rows affected (0.196 sec)</pre>
+      </div>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>DDL 2</span></div>
+    </section>
+
+    <!-- DML 1–5 -->
+    <section class="slide" id="dml">
+      <span class="pill pill-rose">DML • Part 1</span>
+      <span class="pill pill-amber">Class 12 NEB VVI</span>
+      <h2 class="section-title">Insert &amp; Select Queries</h2>
+
+      <div class="q-block">
+        <h3>Insert Rows into <code>student</code> &amp; <code>book</code></h3>
+        <pre class="sql-box">INSERT INTO student (student_id, name, gender, contact) VALUES
+(1, 'Bhabishek Dulal', 'M', '9841234567'),
+(2, 'Sujana Shrestha', 'F', '9852345678'),
+(3, 'Rajesh Hamal', 'M', '9863456789'),
+(4, 'Saraswati Paudel', 'F', '9874567890'),
+(5, 'Bikash Gurung', 'M', '9885678901');
+
+INSERT INTO book (book_id, book_name, author, price) VALUES
+(201, 'Muna Madan', 'Laxmi Prasad Devkota', 450.00),
+(202, 'Shirish Ko Phool', 'Balkrishna Sama', 380.00),
+(203, 'Palpasa Cafe', 'Narayan Wagle', 550.00),
+(204, 'Radha', 'Krishna Chandra Singh Pradhan', 420.00),
+(205, 'Basai', 'Dhuswan Sayami', 490.00);</pre>
+        <pre class="term-box">Query OK, 5 rows affected (0.122 sec) Records: 5 Duplicates: 0 Warnings: 0
+Query OK, 5 rows affected (1.296 sec) Records: 5 Duplicates: 0 Warnings: 0</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Select All, Price Filter &amp; Sorting</h3>
+        <pre class="sql-box">SELECT * FROM student;
+SELECT book_name, author, price FROM book WHERE price &gt; 400;
+SELECT * FROM book ORDER BY price ASC;</pre>
+        <pre class="term-box">MariaDB [bhabishek]&gt; SELECT * FROM student;
++------------+------------------+--------+------------+
+| student_id | name             | gender | contact    |
++------------+------------------+--------+------------+
+|          1 | Bhabishek Dulal  | M      | 9841234567 |
+|          2 | Sujana Shrestha  | F      | 9852345678 |
+|          3 | Rajesh Hamal     | M      | 9863456789 |
+|          4 | Saraswati Paudel | F      | 9874567890 |
+|          5 | Bikash Gurung    | M      | 9885678901 |
++------------+------------------+--------+------------+
+
+MariaDB [bhabishek] &gt; SELECT book_name, author, price FROM book WHERE price &gt; 400;
++--------------+--------------------------------+--------+
+| book_name    | author                         | price  |
++--------------+--------------------------------+--------+
+| Muna Madan   | Laxmi Prasad Devkota           | 450.00 |
+| Palpasa Cafe | Narayan Wagle                  | 550.00 |
+| Radha        | Krishna Chandra Singh Pradhan | 420.00 |
+| Basai        | Dhuswan Sayami                 | 490.00 |
++--------------+--------------------------------+--------+
+4 rows in set (0.001 sec)
+
+MariaDB [bhabishek]&gt; SELECT * FROM book ORDER BY price ASC;
++---------+------------------+--------------------------------+--------+
+| book_id | book_name        | author                         | price  |
++---------+------------------+--------------------------------+--------+
+|     202 | Shirish Ko Phool | Balkrishna Sama                | 380.00 |
+|     204 | Radha            | Krishna Chandra Singh Pradhan | 420.00 |
+|     201 | Muna Madan       | Laxmi Prasad Devkota           | 450.00 |
+|     205 | Basai            | Dhuswan Sayami                 | 490.00 |
+|     203 | Palpasa Cafe     | Narayan Wagle                  | 550.00 |
++---------+------------------+--------------------------------+--------+</pre>
+      </div>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>DML 1</span></div>
+    </section>
+
+    <!-- DML 6–14 -->
+    <section class="slide">
+      <span class="pill pill-rose">DML • Part 2</span>
+      <span class="pill pill-amber">Class 12 NEB VVI</span>
+      <h2 class="section-title">Filtering, LIKE, UPDATE &amp; DELETE</h2>
+
+      <div class="q-block">
+        <h3>Gender Filter &amp; Prefix <code>LIKE</code></h3>
+        <pre class="sql-box">SELECT name, contact FROM student WHERE gender = 'M';
+SELECT book_id, book_name FROM book WHERE author LIKE 'a%';</pre>
+        <pre class="term-box">MariaDB [bhabishek]&gt; SELECT name, contact FROM student WHERE gender = 'M';
++-----------------+------------+
+| name            | contact    |
++-----------------+------------+
+| Bhabishek Dulal | 9841234567 |
+| Rajesh Hamal    | 9863456789 |
+| Bikash Gurung   | 9885678901 |
++-----------------+------------+
+
+MariaDB [bhabishek]&gt; SELECT book_id, book_name FROM book WHERE author LIKE 'a%';
+Empty set (0.001 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Range &amp; Key Updates</h3>
+        <pre class="sql-box">UPDATE book SET price = 100 WHERE price BETWEEN 80 AND 99;
+UPDATE student SET student_id = 6 WHERE student_id = 5;</pre>
+        <pre class="term-box">Query OK, 0 rows affected (0.001 sec) Rows matched: 0 Changed: 0 Warnings: 0
+Query OK, 1 row affected (0.055 sec) Rows matched: 1 Changed: 1 Warnings: 0</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Pattern Matching (<code>LIKE '%n'</code> &amp; <code>LIKE '98%'</code>)</h3>
+        <pre class="sql-box">SELECT * FROM book WHERE author LIKE '%n';
+SELECT * FROM student WHERE contact LIKE '98%';</pre>
+        <pre class="term-box">MariaDB [bhabishek]&gt; SELECT * FROM book WHERE author LIKE '%n';
++---------+-----------+--------------------------------+--------+
+| book_id | book_name | author                         | price  |
++---------+-----------+--------------------------------+--------+
+|     204 | Radha     | Krishna Chandra Singh Pradhan | 420.00 |
++---------+-----------+--------------------------------+--------+
+1 row in set (0.010 sec)
+
+MariaDB [bhabishek]&gt; SELECT * FROM student WHERE contact LIKE '98%';
++------------+------------------+--------+------------+
+| student_id | name             | gender | contact    |
++------------+------------------+--------+------------+
+|          1 | Bhabishek Dulal  | M      | 9841234567 |
+|          2 | Sujana Shrestha  | F      | 9852345678 |
+|          3 | Rajesh Hamal     | M      | 9863456789 |
+|          4 | Saraswati Paudel | F      | 9874567890 |
+|          6 | Bikash Gurung    | M      | 9885678901 |
++------------+------------------+--------+------------+
+5 rows in set (0.001 sec)</pre>
+      </div>
+
+      <div class="q-block">
+        <h3>Update Author &amp; Delete Rows</h3>
+        <pre class="sql-box">UPDATE book SET author = 'B.P. Koirala' WHERE book_id = 202;
+DELETE FROM student WHERE student_id = 2;
+DELETE FROM book WHERE book_id = 204;</pre>
+        <pre class="term-box">Query OK, 1 row affected (0.076 sec) Rows matched: 1 Changed: 1 Warnings: 0
+Query OK, 1 row affected (0.058 sec)
+Query OK, 1 row affected (0.039 sec)</pre>
+      </div>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>DML 2</span></div>
+    </section>
+
+    <!-- WRAP-UP -->
+    <section class="slide">
+      <span class="pill pill-teal">Summary</span>
+      <h2 class="section-title">Key Takeaways</h2>
+      <p>Covers relational schema design, primary keys, <code>ALTER</code>/<code>RENAME</code>/<code>DROP</code> mutations, <code>WHERE</code>/<code>LIKE</code>/<code>ORDER BY</code> reads, and targeted row updates and deletes in MariaDB for Class 12 NEB board exams.</p>
+      <div class="slide-foot"><span>© Bhabishek Dulal</span><span>Summary</span></div>
+    </section>
+  </div>
+</body>
+</html>
