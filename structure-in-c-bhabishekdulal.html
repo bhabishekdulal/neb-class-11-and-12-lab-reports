@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structures &amp; Unions in C | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --o-50: #fff7ed;
+      --o-100: #ffedd5;
+      --o-200: #fed7aa;
+      --o-500: #f97316;
+      --o-600: #ea580c;
+      --o-700: #c2410c;
+      --o-900: #7c2d12;
+      --ink: #1c1917;
+      --muted: #9a3412;
+      --surface: #ffffff;
+      --border: #fdba74;
+      --code-bg: #2a1205;
+      --code-ink: #ffedd5;
+      --term-bg: #120c08;
+      --term-ink: #fff7ed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, #ffedd5 0%, #fff7ed 50%, #fed7aa 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(234, 88, 12, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--o-500), var(--o-900));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(194, 65, 12, 0.25);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--o-900);
+      font-size: 1.04rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--o-50);
+      color: var(--o-900);
+    }
+
+    .nav-pills a:hover { background: var(--o-100); }
+
+    .feed {
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 32px rgba(124, 45, 18, 0.1);
+    }
+
+    .cover {
+      background: linear-gradient(130deg, #fb923c 0%, #ea580c 52%, #7c2d12 100%);
+      padding: 30px 26px 26px;
+      color: #fff;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cover-tag {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #ffffff;
+      color: var(--o-900);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cover h1 { font-size: 1.78rem; font-weight: 800; line-height: 1.24; margin-bottom: 6px; }
+    .cover p { font-size: 0.95rem; opacity: 0.96; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 16px 22px;
+      background: var(--o-50);
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 800; }
+    .stat-v { font-size: 0.94rem; font-weight: 800; color: var(--o-900); margin-top: 2px; }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(90deg, var(--o-700), var(--o-500));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.2);
+    }
+
+    /* Study Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(124, 45, 18, 0.07);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 800; color: var(--o-900); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .chip {
+      background: var(--o-100);
+      color: var(--o-900);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .mini-box {
+      background: var(--o-50);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 { font-size: 0.95rem; font-weight: 800; color: var(--o-700); margin-bottom: 6px; }
+    .copy, li { font-size: 0.92rem; line-height: 1.62; color: var(--ink); }
+    ul { padding-left: 18px; margin-top: 4px; }
+    li { margin-bottom: 4px; }
+
+    .label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--o-700);
+      margin: 9px 0 4px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-left: 4px solid var(--o-500);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-left: 4px solid var(--o-600);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--o-100);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--o-700);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 720px) {
+      .hero-stats, .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-stats, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(194, 65, 12, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .card, .hero-card, .section-banner { break-inside: avoid; box-shadow: none !important; }
+      .cover, .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.code-block {
+        background: #ffedd5 !important;
+        color: #7c2d12 !important;
+        border: 1px solid #ea580c !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre.out-block {
+        background: #120c08 !important;
+        color: #fff7ed !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">AmberDeck • C Structures</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#programs">Programs</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- COVER -->
+    <section class="hero-card">
+      <div class="cover">
+        <div class="cover-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="cover-tag">NEB CLASS 12 • C PROGRAMMING • © Bhabishek Dulal</span>
+        </div>
+        <h1>Structures &amp; Unions in C</h1>
+        <p>Bhabishek Dulal • St. Lawrence College • Grade XII • Lab Report, Merits/Demerits &amp; Programs</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-k">Roll No</div><div class="stat-v">6</div></div>
+        <div class="stat"><div class="stat-k">Faculty</div><div class="stat-v">Day Science</div></div>
+        <div class="stat"><div class="stat-k">Batch</div><div class="stat-v">2081/82</div></div>
+        <div class="stat"><div class="stat-k">Submitted To</div><div class="stat-v">Rajaram Thapa</div></div>
+      </div>
+    </section>
+
+    <!-- THEORY -->
+    <article class="card" id="theory">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Structure Definition, Example &amp; Trade-offs</div>
+          <div class="card-meta">User-Defined Data Type • struct Keyword</div>
+        </div>
+        <span class="chip">Lab Theory</span>
+      </div>
+      <p class="copy">A structure in C is a user-defined data type that groups variables of different data types under one name using the <code>struct</code> keyword.</p>
+      <pre class="code-block">struct student {
+    int roll;
+    float marks;
+    char name[20];
+};</pre>
+      <div class="two-col">
+        <div class="mini-box">
+          <h3>Merits (Advantages)</h3>
+          <ul>
+            <li>Stores different data types together.</li>
+            <li>Improves data organization &amp; readability.</li>
+            <li>Supports complex data models.</li>
+            <li>Allows passing multiple values via struct.</li>
+            <li>Foundation for unions, classes &amp; files.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>Demerits (Disadvantages)</h3>
+          <ul>
+            <li>No functions inside structs in C.</li>
+            <li>Higher memory consumption for many records.</li>
+            <li>No data hiding (members are public).</li>
+            <li>Older C89 limits direct struct assignment.</li>
+            <li>Pointers/nesting add complexity &amp; overhead.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory</span></div>
+    </article>
+
+    <!-- PROGRAMS -->
+    <div class="section-banner" id="programs">
+      <span>Structure &amp; Union C Programs</span>
+      <span>Programs 1–9</span>
+    </div>
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">1. Details of 'n' Books (2081 NEB Board)</div><span class="chip">struct Book</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Book {
+    char title[50], author[50], publication[50];
+    float price;
+};
+int main() {
+    int n;
+    printf("Enter the number of books: ");
+    scanf("%d", &amp;n);
+    struct Book books[n];
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nEnter details for book %d\n", i + 1);
+        scanf("%s %s %s %f", books[i].title, books[i].author, books[i].publication, &amp;books[i].price);
+    }
+    printf("\nBook Details:\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("\nBook %d:\nTitle: %s\nAuthor: %s\nPublication: %s\nPrice: %.2f\n",
+               i + 1, books[i].title, books[i].author, books[i].publication, books[i].price);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Book 1: The Song of Ice and Fire | George R.R Martin | Gulansha | 1000.00
+Book 2: Munamadan | Laxmi Prasad Devkota | Putali Pustak Bhandar | 200.00</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 1</span></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">2. Records of 10 Customers (2082 NEB Board)</div><span class="chip">struct Customer</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Customer {
+    int account_number;
+    char name[50];
+    char address[100];
+};
+int main() {
+    struct Customer customers[10];
+    for (int i = 0; i &lt; 10; i++) {
+        printf("\nEnter details of customer %d\n", i + 1);
+        scanf("%d %s %s", &amp;customers[i].account_number, customers[i].name, customers[i].address);
+    }
+    printf("\nCustomer Details:\n");
+    for (int i = 0; i &lt; 10; i++) {
+        printf("\nCustomer %d:\nAccount number: %d\nName: %s\nAddress: %s\n",
+               i + 1, customers[i].account_number, customers[i].name, customers[i].address);
+    }
+    return 0;
+}</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 2</span></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">3. Employees with Salary Between 15,000 and 25,000</div><span class="chip">struct Employee</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Employee { int id; char name[50]; float salary; };
+int main() {
+    int n;
+    printf("Enter number of employees: ");
+    scanf("%d", &amp;n);
+    struct Employee emp[n];
+    for (int i = 0; i &lt; n; i++) scanf("%d %s %f", &amp;emp[i].id, emp[i].name, &amp;emp[i].salary);
+    printf("\nEmployees with salary between 15000 and 25000:\n");
+    for (int i = 0; i &lt; n; i++) {
+        if (emp[i].salary &gt;= 15000 &amp;&amp; emp[i].salary &lt;= 25000)
+            printf("\nID: %d\nName: %s\nSalary: %.2f\n", emp[i].id, emp[i].name, emp[i].salary);
+    }
+    return 0;
+}</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 3</span></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">4. Most &amp; Least Expensive Books (5 Books)</div><span class="chip">Min / Max Price</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Book { char title[50], author[50]; float price; };
+int main() {
+    struct Book books[5];
+    for (int i = 0; i &lt; 5; i++) scanf("%s %s %f", books[i].title, books[i].author, &amp;books[i].price);
+    int mostExpensive = 0, leastExpensive = 0;
+    for (int i = 1; i &lt; 5; i++) {
+        if (books[i].price &gt; books[mostExpensive].price) mostExpensive = i;
+        if (books[i].price &lt; books[leastExpensive].price) leastExpensive = i;
+    }
+    printf("\nMost Expensive Book:\nTitle: %s\nAuthor: %s\nPrice: %.2f\n",
+           books[mostExpensive].title, books[mostExpensive].author, books[mostExpensive].price);
+    printf("\nLeast Expensive Book:\nTitle: %s\nAuthor: %s\nPrice: %.2f\n",
+           books[leastExpensive].title, books[leastExpensive].author, books[leastExpensive].price);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Most Expensive Book: fbsdjkgsdgsh | hdghdghdf | 245325.00
+Least Expensive Book: dhjkdkhhdf | terhesfhdfhj | 44.00</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 4</span></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">5. Filter Employees Living in 'Kathmandu'</div><span class="chip">strcmp()</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+struct Employee { int id; char name[50], address[50]; };
+int main() {
+    int n; scanf("%d", &amp;n);
+    struct Employee emp[n];
+    for (int i = 0; i &lt; n; i++) scanf("%d %s %s", &amp;emp[i].id, emp[i].name, emp[i].address);
+    printf("\nEmployees living in Kathmandu:\n");
+    for (int i = 0; i &lt; n; i++) {
+        if (strcmp(emp[i].address, "Kathmandu") == 0)
+            printf("\nID: %d\nName: %s\nAddress: %s\n", emp[i].id, emp[i].name, emp[i].address);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Employees living in Kathmandu:
+Process exited after 61.78 seconds with return value 0</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 5</span></div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">6. Sort 5 Students by Total Marks (Ascending)</div><span class="chip">struct Student</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Student { int roll; char fname[30], lname[30]; float total; };
+int main() {
+    struct Student s[5], temp;
+    for (int i = 0; i &lt; 5; i++) scanf("%d %s %s %f", &amp;s[i].roll, s[i].fname, s[i].lname, &amp;s[i].total);
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = i + 1; j &lt; 5; j++)
+            if (s[i].total &gt; s[j].total) { temp = s[i]; s[i] = s[j]; s[j] = temp; }
+    for (int i = 0; i &lt; 5; i++)
+        printf("\nRoll: %d\nName: %s %s\nTotal Marks: %.2f\n", s[i].roll, s[i].fname, s[i].lname, s[i].total);
+    return 0;
+}</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 6</span></div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">7. Sort Student Records Alphabetically by Name</div><span class="chip">strcmp() Sort</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+struct Student { int roll; char name[50]; char gender[10]; };
+int main() {
+    int n; scanf("%d", &amp;n);
+    struct Student s[n], temp;
+    for (int i = 0; i &lt; n; i++) scanf("%d %s %s", &amp;s[i].roll, s[i].name, s[i].gender);
+    for (int i = 0; i &lt; n - 1; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (strcmp(s[i].name, s[j].name) &gt; 0) { temp = s[i]; s[i] = s[j]; s[j] = temp; }
+    for (int i = 0; i &lt; n; i++)
+        printf("\nRoll: %d\nName: %s\nGender: %s\n", s[i].roll, s[i].name, s[i].gender);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Roll: 12 | Name: gfbfbdfnj | Gender: female
+Roll: 44 | Name: hjj hgglh fsd | Gender: male</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 7</span></div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">8. Search 100 Employees by empid</div><span class="chip">Linear Search</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct Employee { int empid; char name[50]; float salary; };
+int main() {
+    struct Employee e[100];
+    int search_id, position = -1;
+    for (int i = 0; i &lt; 100; i++) scanf("%d %s %f", &amp;e[i].empid, e[i].name, &amp;e[i].salary);
+    printf("\nEnter empid to search: "); scanf("%d", &amp;search_id);
+    for (int i = 0; i &lt; 100; i++) {
+        if (e[i].empid == search_id) { position = i; break; }
+    }
+    if (position != -1) printf("Record found at position: %d\n", position);
+    else printf("Record not found.\n");
+    return 0;
+}</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 8</span></div>
+    </article>
+
+    <!-- 9 -->
+    <article class="card">
+      <div class="card-head"><div class="card-title">9. Store 5 Student Records Using union</div><span class="chip">Shared Memory</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+union Student { char name[50]; int age; char gender[10]; };
+int main() {
+    union Student s[5];
+    for (int i = 0; i &lt; 5; i++) {
+        printf("\nStudent %d\n", i + 1);
+        printf("Enter Name: "); scanf("%s", s[i].name); printf("Stored Name: %s\n", s[i].name);
+        printf("Enter Age: "); scanf("%d", &amp;s[i].age); printf("Stored Age: %d\n", s[i].age);
+        printf("Enter Gender: "); scanf("%s", s[i].gender); printf("Stored Gender: %s\n", s[i].gender);
+        printf("\nNote: Only gender will remain stored because union overwrites previous data.\n");
+    }
+    return 0;
+}</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 9</span></div>
+    </article>
+  </main>
+</body>
+</html>
