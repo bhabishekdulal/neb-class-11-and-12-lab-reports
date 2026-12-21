@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrays in C — Study Deck | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g-50: #f0fdf4;
+      --g-100: #dcfce7;
+      --g-200: #bbf7d0;
+      --g-500: #16a34a;
+      --g-600: #15803d;
+      --g-700: #166534;
+      --g-900: #14532d;
+      --ink: #0f172a;
+      --muted: #3f6212;
+      --surface: #ffffff;
+      --border: #bbf7d0;
+      --code-bg: #052e16;
+      --code-ink: #dcfce7;
+      --term-bg: #090d10;
+      --term-ink: #f0fdf4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, #dcfce7 0%, #f0fdf4 52%, #bbf7d0 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(21, 128, 61, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Sticky Topbar: Save PDF on the left */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--g-600), var(--g-900));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--g-900);
+      font-size: 1.05rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--g-50);
+      color: var(--g-900);
+    }
+
+    .nav-pills a:hover { background: var(--g-100); }
+
+    .feed {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero / Cover Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.09);
+    }
+
+    .cover {
+      background: linear-gradient(130deg, #16a34a 0%, #15803d 55%, #14532d 100%);
+      padding: 28px 26px 24px;
+      color: #fff;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cover-tag {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #ffffff;
+      color: var(--g-900);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cover h1 { font-size: 1.72rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .cover p { font-size: 0.94rem; opacity: 0.95; }
+
+    .hero-body { padding: 18px 24px 22px; }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .toc-item {
+      background: var(--g-50);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: var(--g-900);
+      font-weight: 600;
+      text-decoration: none;
+      display: block;
+    }
+
+    .toc-item:hover { background: var(--g-100); }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(90deg, var(--g-700), var(--g-500));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.18);
+    }
+
+    /* Study Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.07);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 800; color: var(--g-900); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .chip {
+      background: var(--g-100);
+      color: var(--g-900);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .mini-box {
+      background: var(--g-50);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 { font-size: 0.96rem; font-weight: 800; color: var(--g-700); margin-bottom: 6px; }
+    .copy, li { font-size: 0.92rem; line-height: 1.62; color: var(--ink); }
+    ul { padding-left: 18px; margin-top: 4px; }
+    li { margin-bottom: 4px; }
+
+    .label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--g-700);
+      margin: 9px 0 4px;
+    }
+
+    .syntax-box {
+      background: var(--g-50);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--g-600);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--g-900);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-left: 4px solid var(--g-500);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--g-100);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--g-700);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 720px) {
+      .toc-grid, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(21, 128, 61, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .card, .hero-card, .section-banner { break-inside: avoid; box-shadow: none !important; }
+      .cover, .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.code-block {
+        background: #dcfce7 !important;
+        color: #14532d !important;
+        border: 1px solid #15803d !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre.out-block {
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR: Save PDF on the left -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand"> • C Arrays</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#types">1D &amp; 2D</a>
+        <a href="#p1">1D Programs</a>
+        <a href="#p10">2D &amp; Matrices</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- COVER -->
+    <section class="hero-card">
+      <div class="cover">
+        <div class="cover-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="cover-tag">NEB CLASS 11 • C PROGRAMMING • © Bhabishek Dulal</span>
+        </div>
+        <h1>Arrays in C — Green Study Deck</h1>
+        <p>Bhabishek Dulal • St. Lawrence College • Detailed Theory, All 15 Programs &amp; Exact PDF Outputs</p>
+      </div>
+      <div class="hero-body">
+        <div class="toc-grid">
+          <a class="toc-item" href="#theory">Array Theory</a>
+          <a class="toc-item" href="#types">1D &amp; 2D Syntax</a>
+          <a class="toc-item" href="#p1">1. Input/Display 5</a>
+          <a class="toc-item" href="#p2">2. Input/Display n</a>
+          <a class="toc-item" href="#p3">3. Marks Sum &amp; Avg</a>
+          <a class="toc-item" href="#p4">4. Sum of Odd</a>
+          <a class="toc-item" href="#p5">5. Salary Count</a>
+          <a class="toc-item" href="#p6">6. Greatest Element</a>
+          <a class="toc-item" href="#p7">7. Smallest Element</a>
+          <a class="toc-item" href="#p8">8. Sort Ascending</a>
+          <a class="toc-item" href="#p9">9. Sort Descending</a>
+          <a class="toc-item" href="#p10">10. 3×2 Array</a>
+          <a class="toc-item" href="#p11">11. m×n Matrix</a>
+          <a class="toc-item" href="#p12">12. 2×2 Matrix Add</a>
+          <a class="toc-item" href="#p13">13. 4×4 Matrix Sub</a>
+          <a class="toc-item" href="#p14">14. 3×3 Diagonal Sum</a>
+          <a class="toc-item" href="#p15">15. Matrix Transpose</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEORY: ARRAYS -->
+    <article class="card" id="theory">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. Array Fundamentals, Characteristics &amp; Trade-offs</div>
+          <div class="card-meta">Core C Reader Notes • Exam Important</div>
+        </div>
+        <span class="chip">Page 1</span>
+      </div>
+      <p class="copy">An array is a data structure that stores a fixed-size sequential collection of homogeneous elements in contiguous memory, accessed via zero-based indices (<code>0</code> to <code>size - 1</code>).</p>
+      <div class="two-col">
+        <div class="mini-box">
+          <h3>Characteristics &amp; Advantages</h3>
+          <ul>
+            <li>Fixed size defined at declaration.</li>
+            <li>Homogeneous elements of one data type.</li>
+            <li>Contiguous memory &amp; O(1) index access.</li>
+            <li>Supports 1D vectors and multidimensional matrices.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Cannot dynamically resize at runtime.</li>
+            <li>Insertions/deletions require shifting elements.</li>
+            <li>Needs a contiguous memory block.</li>
+            <li>No built-in sorting or searching methods.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory 1</span></div>
+    </article>
+
+    <!-- THEORY: 1D & 2D -->
+    <article class="card" id="types">
+      <div class="card-head">
+        <div>
+          <div class="card-title">2. One-Dimensional &amp; Two-Dimensional Arrays</div>
+          <div class="card-meta">Declaration, Initialization &amp; Indexing</div>
+        </div>
+        <span class="chip">Pages 2–3</span>
+      </div>
+      <div class="syntax-box">// 1D Array
+data_type array_name[array_size];
+int numbers[5] = {10, 20, 30, 40, 50}; // numbers[0] == 10
+
+// 2D Array (Matrix)
+data_type array_name[row_size][column_size];
+int matrix[2][3] = { {1, 2, 3}, {4, 5, 6} }; // matrix[1][2] == 6</div>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory 2</span></div>
+    </article>
+
+    <!-- SECTION: 1D PROGRAMS -->
+    <div class="section-banner" id="p1">
+      <span>One-Dimensional Array Programs</span>
+      <span>Programs 1–9</span>
+    </div>
+
+    <article class="card">
+      <div class="card-head"><div class="card-title">1. Input 5 Numbers in an Array and Display Them</div><span class="chip">Page 4</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int arr[5], i;
+    printf("Enter 5 numbers:\n");
+    for (i = 0; i &lt; 5; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    printf("\nThe numbers you entered are:\n");
+    for (i = 0; i &lt; 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\input_5_nums.exe
+Enter 5 numbers:
+Enter number 1: 12
+Enter number 2: 13
+Enter number 3: 14
+Enter number 4: 15
+Enter number 5: 16
+The numbers you entered are:
+12 13 14 15 16
+Process exited after 11.43 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 1</span></div>
+    </article>
+
+    <article class="card" id="p2">
+      <div class="card-head"><div class="card-title">2. Input n Numbers in an Array and Display Them</div><span class="chip">Page 5</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    printf("Enter %d numbers:\n", n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    printf("\nThe numbers you entered are:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\inputingNnums.exe
+Enter the number of elements: 2
+Enter 2 numbers:
+Enter number 1: 1
+Enter number 2: 2
+The numbers you entered are:
+1 2
+Process exited after 5.029 seconds with return value 0</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 2</span></div>
+    </article>
+
+    <article class="card" id="p3">
+      <div class="card-head"><div class="card-title">3. Marks for 10 Subjects — Sum and Average</div><span class="chip">Page 6</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int marks[10], i, sum = 0;
+    float average;
+    printf("Enter marks for 10 subjects:\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter marks for subject %d: ", i + 1);
+        scanf("%d", &amp;marks[i]);
+        sum += marks[i];
+    }
+    average = (float)sum / 10;
+    printf("\nTotal marks: %d\n", sum);
+    printf("Average marks: %.2f\n", average);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\SubjectsSum.exe
+Enter marks for 10 subjects:
+Enter marks for subject 1: 90
+Enter marks for subject 2: 78
+Enter marks for subject 3: 89
+Enter marks for subject 4: 88
+Enter marks for subject 5: 85
+Enter marks for subject 6: 86
+Enter marks for subject 7: 77
+Enter marks for subject 8: 67
+Enter marks for subject 9: 94
+Enter marks for subject 10: 93
+Total marks: 847
+Average marks: 84.70</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 3</span></div>
+    </article>
+
+    <article class="card" id="p4">
+      <div class="card-head"><div class="card-title">4. Input n Numbers and Find the Sum of Odd Numbers</div><span class="chip">Page 7</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i, sum = 0;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    printf("Enter %d numbers:\n", n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+        if (arr[i] % 2 != 0) sum += arr[i];
+    }
+    printf("\nSum of odd numbers: %d\n", sum);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\SumOfOdds.exe
+Enter the number of elements: 5
+Enter 5 numbers:
+Enter number 1: 5
+Enter number 2: 10
+Enter number 3: 15
+Enter number 4: 20
+Enter number 5: 25
+Sum of odd numbers: 45</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 4</span></div>
+    </article>
+
+    <article class="card" id="p5">
+      <div class="card-head"><div class="card-title">5. Count Employees with Salary Between 5000 and 15000</div><span class="chip">Page 8</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i, count = 0;
+    printf("Enter the number of employees: ");
+    scanf("%d", &amp;n);
+    float salary[n];
+    printf("Enter the salary of %d employees:\n", n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter salary of employee %d: ", i + 1);
+        scanf("%f", &amp;salary[i]);
+        if (salary[i] &gt;= 5000 &amp;&amp; salary[i] &lt;= 15000) count++;
+    }
+    printf("\nNumber of employees with salary between 5000 to 15000: %d\n", count);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\Salary.exe
+Enter the number of employees: 3
+Enter the salary of 3 employees:
+Enter salary of employee 1: 6000
+Enter salary of employee 2: 8000
+Enter salary of employee 3: 90000
+Number of employees with salary between 5000 to 15000: 2</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 5</span></div>
+    </article>
+
+    <article class="card" id="p6">
+      <div class="card-head"><div class="card-title">6. Find the Greatest Number in an Array</div><span class="chip">Page 9</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    int greatest = arr[0];
+    for (i = 1; i &lt; n; i++) {
+        if (arr[i] &gt; greatest) greatest = arr[i];
+    }
+    printf("\nThe greatest number is: %d\n", greatest);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\greatestBYarray.exe
+Enter the number of elements: 3
+Enter 3 numbers:
+Enter number 1: 12
+Enter number 2: 13
+Enter number 3: 14
+The greatest number is: 14</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 6</span></div>
+    </article>
+
+    <article class="card" id="p7">
+      <div class="card-head"><div class="card-title">7. Find the Smallest Number in an Array</div><span class="chip">Page 10</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    int smallest = arr[0];
+    for (i = 1; i &lt; n; i++) {
+        if (arr[i] &lt; smallest) smallest = arr[i];
+    }
+    printf("\nThe smallest number is: %d\n", smallest);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\smallestBYarray.exe
+Enter the number of elements: 3
+Enter 3 numbers:
+Enter number 1: 13
+Enter number 2: 14
+Enter number 3: 15
+The smallest number is: 13</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 7</span></div>
+    </article>
+
+    <article class="card" id="p8">
+      <div class="card-head"><div class="card-title">8. Sort Array in Ascending Order</div><span class="chip">Page 11</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i, j, temp;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    for (i = 0; i &lt; n - 1; i++) {
+        for (j = i + 1; j &lt; n; j++) {
+            if (arr[i] &gt; arr[j]) {
+                temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+            }
+        }
+    }
+    printf("\nSorted array in ascending order:\n");
+    for (i = 0; i &lt; n; i++) printf("%d ", arr[i]);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\asendingorder.exe
+Enter the number of elements: 3
+Enter 3 numbers: 123, 456, 434
+Sorted array in ascending order:
+123 434 456</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 8</span></div>
+    </article>
+
+    <article class="card" id="p9">
+      <div class="card-head"><div class="card-title">9. Sort Array in Descending Order</div><span class="chip">Page 12</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, i, j, temp;
+    printf("Enter the number of elements: ");
+    scanf("%d", &amp;n);
+    int arr[n];
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &amp;arr[i]);
+    }
+    for (i = 0; i &lt; n - 1; i++) {
+        for (j = i + 1; j &lt; n; j++) {
+            if (arr[i] &lt; arr[j]) {
+                temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+            }
+        }
+    }
+    printf("\nSorted array in descending order:\n");
+    for (i = 0; i &lt; n; i++) printf("%d ", arr[i]);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\descendingorder.exe
+Enter the number of elements: 3
+Enter 3 numbers: 123, 456, 943
+Sorted array in descending order:
+943 456 123</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 9</span></div>
+    </article>
+
+    <!-- SECTION: 2D / MATRIX PROGRAMS -->
+    <div class="section-banner" id="p10">
+      <span>Two-Dimensional Array &amp; Matrix Programs</span>
+      <span>Programs 10–15</span>
+    </div>
+
+    <article class="card">
+      <div class="card-head"><div class="card-title">10. Create and Display a 3×2 Array</div><span class="chip">Page 13</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int arr[3][2], i, j;
+    printf("Enter elements for a 3x2 array:\n");
+    for (i = 0; i &lt; 3; i++) {
+        for (j = 0; j &lt; 2; j++) {
+            printf("Enter element at row %d, column %d: ", i + 1, j + 1);
+            scanf("%d", &amp;arr[i][j]);
+        }
+    }
+    printf("\nThe 3x2 array is:\n");
+    for (i = 0; i &lt; 3; i++) {
+        for (j = 0; j &lt; 2; j++) printf("%d\t", arr[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\3into2matrix.exe
+Inputs: (1,1)=9, (1,2)=-12, (2,1)=0, (2,2)=0, (3,1)=98, (3,2)=6
+9   -12
+0   0
+98  6</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 10</span></div>
+    </article>
+
+    <article class="card" id="p11">
+      <div class="card-head"><div class="card-title">11. Create and Display a Matrix of m × n</div><span class="chip">Page 14</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int m, n, i, j;
+    printf("Enter the number of rows: "); scanf("%d", &amp;m);
+    printf("Enter the number of columns: "); scanf("%d", &amp;n);
+    int matrix[m][n];
+    for (i = 0; i &lt; m; i++) {
+        for (j = 0; j &lt; n; j++) {
+            printf("Enter element at row %d, column %d: ", i + 1, j + 1);
+            scanf("%d", &amp;matrix[i][j]);
+        }
+    }
+    printf("\nThe matrix is:\n");
+    for (i = 0; i &lt; m; i++) {
+        for (j = 0; j &lt; n; j++) printf("%d\t", matrix[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\matrixMN.exe
+Rows: 2, Columns: 2 | Elements: 1, 2, 3, 4
+The matrix is:
+1   2
+3   4</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 11</span></div>
+    </article>
+
+    <article class="card" id="p12">
+      <div class="card-head"><div class="card-title">12. Add Two 2×2 Matrices</div><span class="chip">Pages 15–16</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int mat1[2][2], mat2[2][2], sum[2][2], i, j;
+    for (i = 0; i &lt; 2; i++)
+        for (j = 0; j &lt; 2; j++) scanf("%d", &amp;mat1[i][j]);
+    for (i = 0; i &lt; 2; i++)
+        for (j = 0; j &lt; 2; j++) scanf("%d", &amp;mat2[i][j]);
+    for (i = 0; i &lt; 2; i++)
+        for (j = 0; j &lt; 2; j++) sum[i][j] = mat1[i][j] + mat2[i][j];
+    printf("\nSum of the two matrices:\n");
+    for (i = 0; i &lt; 2; i++) {
+        for (j = 0; j &lt; 2; j++) printf("%d\t", sum[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\add2into2matrices.exe
+mat1: [1 2; 3 4] + mat2: [5 6; 7 8]
+Sum of the two matrices:
+6   8
+10  12</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 12</span></div>
+    </article>
+
+    <article class="card" id="p13">
+      <div class="card-head"><div class="card-title">13. 4×4 Matrix Operation (PDF Code Subtracts Two 4×4 Matrices)</div><span class="chip">Pages 17–18</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int mat1[4][4], mat2[4][4], diff[4][4], i, j;
+    for (i = 0; i &lt; 4; i++)
+        for (j = 0; j &lt; 4; j++) scanf("%d", &amp;mat1[i][j]);
+    for (i = 0; i &lt; 4; i++)
+        for (j = 0; j &lt; 4; j++) scanf("%d", &amp;mat2[i][j]);
+    for (i = 0; i &lt; 4; i++)
+        for (j = 0; j &lt; 4; j++) diff[i][j] = mat1[i][j] - mat2[i][j];
+    printf("\nDifference of the two matrices:\n");
+    for (i = 0; i &lt; 4; i++) {
+        for (j = 0; j &lt; 4; j++) printf("%d\t", diff[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\subtract4into4matrices.exe
+Difference of the two matrices:
+19  19  19  19
+19  19  19  19
+19  19  19  7
+5   3   4   2</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 13</span></div>
+    </article>
+
+    <article class="card" id="p14">
+      <div class="card-head"><div class="card-title">14. Sum of the Diagonal of a 3×3 Matrix</div><span class="chip">Page 19</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int mat[3][3], i, j, sum = 0;
+    printf("Enter elements for the 3x3 matrix:\n");
+    for (i = 0; i &lt; 3; i++) {
+        for (j = 0; j &lt; 3; j++) {
+            printf("Enter element at row %d, column %d: ", i + 1, j + 1);
+            scanf("%d", &amp;mat[i][j]);
+            if (i == j) sum += mat[i][i];
+        }
+    }
+    printf("\nSum of diagonal elements: %d\n", sum);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\diagonalsum.exe
+Matrix: [1 2 3; 4 5 6; 7 8 9]
+Sum of diagonal elements: 15</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 14</span></div>
+    </article>
+
+    <article class="card" id="p15">
+      <div class="card-head"><div class="card-title">15. Transpose an m × n Matrix</div><span class="chip">Pages 20–21</span></div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int m, n, i, j;
+    printf("Enter the number of rows: "); scanf("%d", &amp;m);
+    printf("Enter the number of columns: "); scanf("%d", &amp;n);
+    int mat[m][n], transposed[n][m];
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++) scanf("%d", &amp;mat[i][j]);
+    printf("\nOriginal matrix:\n");
+    for (i = 0; i &lt; m; i++) {
+        for (j = 0; j &lt; n; j++) printf("%d\t", mat[i][j]);
+        printf("\n");
+    }
+    for (i = 0; i &lt; m; i++)
+        for (j = 0; j &lt; n; j++) transposed[j][i] = mat[i][j];
+    printf("\nTransposed matrix:\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; m; j++) printf("%d\t", transposed[i][j]);
+        printf("\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\transpose.exe
+Original matrix:
+1   2
+3   4
+Transposed matrix:
+1   3
+2   4</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 15</span></div>
+    </article>
+  </main>
+</body>
+</html>
