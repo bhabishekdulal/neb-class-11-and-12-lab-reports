@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branching Statements in C — Study Feed | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-300: #7dd3fc;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-900: #0c4a6e;
+      --ink: #0f172a;
+      --muted: #475569;
+      --surface: #ffffff;
+      --border: #bae6fd;
+      --code-bg: #082f49;
+      --code-ink: #e0f2fe;
+      --term-bg: #0b1120;
+      --term-ink: #f1f5f9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 48%, #bae6fd 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(2, 132, 199, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Top FB-Style Sky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--sky-900);
+      font-size: 1.05rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--sky-200);
+      background: var(--sky-50);
+      color: var(--sky-900);
+    }
+
+    .nav-pills a:hover { background: var(--sky-100); }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sky-600), var(--sky-700));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-pdf:hover { opacity: 0.92; }
+
+    .feed {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Profile / Cover Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(3, 105, 161, 0.09);
+    }
+
+    .cover {
+      background: linear-gradient(120deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
+      padding: 24px 24px 20px;
+      color: #fff;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cover-tag {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #ffffff;
+      color: var(--sky-700);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.2);
+    }
+
+    .cover h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .cover p { font-size: 0.94rem; opacity: 0.94; }
+
+    .profile-body { padding: 18px 22px 20px; }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .toc-item {
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--sky-900);
+      font-weight: 600;
+      text-decoration: none;
+      display: block;
+    }
+
+    .toc-item:hover { background: var(--sky-100); }
+
+    /* Section Header Divider */
+    .section-banner {
+      background: linear-gradient(90deg, var(--sky-700), var(--sky-500));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.16);
+    }
+
+    /* Facebook-style Post Card */
+    .post {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(3, 105, 161, 0.07);
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .author-name { font-weight: 800; font-size: 0.96rem; color: var(--sky-900); }
+    .author-meta { font-size: 0.79rem; color: var(--muted); }
+
+    .chip {
+      background: var(--sky-100);
+      color: var(--sky-900);
+      border: 1px solid var(--sky-200);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .post-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sky-900);
+      margin-bottom: 8px;
+    }
+
+    .post-copy {
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--sky-700);
+      margin: 8px 0 4px;
+    }
+
+    .syntax-box {
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      border-left: 4px solid var(--sky-500);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--sky-900);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-left: 4px solid var(--sky-500);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .post-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sky-100);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sky-700);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 620px) {
+      .toc-list { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(2, 132, 199, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .post, .profile-card, .section-banner { break-inside: avoid; box-shadow: none !important; }
+      .cover, .section-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.code-block {
+        background: #e0f2fe !important;
+        color: #0c4a6e !important;
+        border: 1px solid #0284c7 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      pre.out-block {
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR: Save PDF button placed on the first/left side -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">SkyFeed • C Branching</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#if-sec">if</a>
+        <a href="#ifelse-sec">if-else</a>
+        <a href="#elseif-sec">else-if</a>
+        <a href="#nested-sec">nested</a>
+        <a href="#ternary-sec">ternary</a>
+        <a href="#switch-sec">switch</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- HEADER / COVER CARD -->
+    <section class="profile-card">
+      <div class="cover">
+        <div class="cover-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="cover-tag">NEB CLASS 11 • C PROGRAMMING • © Bhabishek Dulal</span>
+        </div>
+        <h1>Branching Statements in C — Complete Study Feed</h1>
+        <p>Prepared by Bhabishek Dulal • St. Lawrence College • All 20 Programs with Exact PDF Outputs</p>
+      </div>
+      <div class="profile-body">
+        <div class="toc-list">
+          <a class="toc-item" href="#if-sec">1. if Statements (1a–1c)</a>
+          <a class="toc-item" href="#ifelse-sec">2. if-else Statements (2a–2c)</a>
+          <a class="toc-item" href="#elseif-sec">3. if-else-if Statements (3a–3e)</a>
+          <a class="toc-item" href="#nested-sec">4. Nested if-else (4a–4b)</a>
+          <a class="toc-item" href="#ternary-sec">5. Ternary Operator (5a–5c)</a>
+          <a class="toc-item" href="#switch-sec">6. Switch Case (6a–6d)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEORY -->
+    <article class="post" id="theory">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Pinned Study Note • Control &amp; Branching Statements</div>
+        </div>
+        <span class="chip">Core Concepts</span>
+      </div>
+      <h2 class="post-title">Control Statements &amp; 6 Branching Types</h2>
+      <p class="post-copy">Control statements manage execution flow via conditions or loops: <strong>Branching</strong>, <strong>Looping</strong>, and <strong>Jumping</strong>. Branching selects execution paths using <code>if</code>, <code>if-else</code>, <code>if-else-if-else</code>, <code>nested if-else</code>, <code>switch</code>, and the ternary operator (<code>?:</code>).</p>
+      <div class="syntax-box">if (condition) { /* code if true */ }
+if (condition) { /* true */ } else { /* false */ }
+if (c1) { ... } else if (c2) { ... } else { ... }
+switch (expression) { case val1: ... break; default: ... }
+variable = (condition) ? value_if_true : value_if_false;</div>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 1–5</span></div>
+    </article>
+
+    <!-- SECTION 1: IF STATEMENTS -->
+    <div class="section-banner" id="if-sec">
+      <span>1. if Statements</span>
+      <span>Programs 1a–1c</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 1 • if Statement</div>
+        </div>
+        <span class="chip">1a • Perfect Square</span>
+      </div>
+      <h2 class="post-title">1a. Check if a Given Number is a Perfect Square</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main() {
+    int num, sqrtNum;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    sqrtNum = sqrt(num);
+    if (sqrtNum * sqrtNum == num) {
+        printf("%d is a perfect square.\n", num);
+    }
+    if (sqrtNum * sqrtNum != num) {
+        printf("%d is not a perfect square.\n", num);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\squarenum.exe
+Enter a number: 12
+12 is not a perfect square.
+Process exited after 4.264 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 6</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 1 • if Statement</div>
+        </div>
+        <span class="chip">1b • Alphabet</span>
+      </div>
+      <h2 class="post-title">1b. Check Whether a Character is an Alphabet</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    char c;
+    printf("Enter a character: ");
+    scanf("%c", &amp;c);
+    if ((c &gt;= 65 &amp;&amp; c &lt;= 90) || (c &gt;= 97 &amp;&amp; c &lt;= 122)) {
+        printf("%c is an alphabet.\n", c);
+    } else {
+        printf("%c is not an alphabet.\n", c);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\ascii.exe
+Enter a character: B
+B is an alphabet.
+Process exited after 4.105 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 7</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 1 • if Statement</div>
+        </div>
+        <span class="chip">1c • Real Circle</span>
+      </div>
+      <h2 class="post-title">1c. Area and Circumference of a Real Circle</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#define PI 3.1416
+int main() {
+    float radius, area, circumference;
+    printf("Enter the radius of the circle: ");
+    scanf("%f", &amp;radius);
+    if (radius &lt;= 0) {
+        printf("Invalid input! Radius must be greater than zero.\n");
+        return 1;
+    }
+    area = PI * radius * radius;
+    circumference = 2 * PI * radius;
+    printf("Area of the circle: %.2f\n", area);
+    printf("Circumference of the circle: %.2f\n", circumference);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\areaofrealcircle.exe
+Enter the radius of the circle: -12
+Invalid input! Radius must be greater than zero.
+Process exited after 3.49 seconds with return value 1
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 8</span></div>
+    </article>
+
+    <!-- SECTION 2: IF-ELSE -->
+    <div class="section-banner" id="ifelse-sec">
+      <span>2. if-else Statements</span>
+      <span>Programs 2a–2c</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 2 • if-else Statement</div>
+        </div>
+        <span class="chip">2a • Leap Year</span>
+      </div>
+      <h2 class="post-title">2a. Check if a Year is a Leap Year or Not</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int year;
+    printf("Enter a year: ");
+    scanf("%d", &amp;year);
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0)) {
+        printf("%d is a leap year.\n", year);
+    } else {
+        printf("%d is not a leap year.\n", year);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\leapyear.exe
+Enter a year: 2004
+2004 is a leap year.
+Process exited after 15.82 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 9</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 2 • if-else Statement</div>
+        </div>
+        <span class="chip">2b • Vowel / Consonant</span>
+      </div>
+      <h2 class="post-title">2b. Check if a Character is a Vowel or Consonant</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf("%c", &amp;ch);
+    if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+        ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+        printf("%c is a vowel.\n", ch);
+    } else {
+        printf("%c is a consonant.\n", ch);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\vowelorcon.exe
+Enter a character: B
+B is a consonant.
+Process exited after 3.862 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 10</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 2 • if-else Statement</div>
+        </div>
+        <span class="chip">2c • Odd / Even</span>
+      </div>
+      <h2 class="post-title">2c. Check Whether a Number is Odd or Even</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    if (num % 2 == 0) {
+        printf("%d is an even number.\n", num);
+    } else {
+        printf("%d is an odd number.\n", num);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\oddoreven.exe
+Enter a number: 1234567890
+1234567890 is an even number.
+Process exited after 16.43 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 11</span></div>
+    </article>
+
+    <!-- SECTION 3: IF-ELSE-IF -->
+    <div class="section-banner" id="elseif-sec">
+      <span>3. if-else-if Statements</span>
+      <span>Programs 3a–3e</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 3 • if-else-if Statement</div>
+        </div>
+        <span class="chip">3a • Positive / Negative / Zero</span>
+      </div>
+      <h2 class="post-title">3a. Check if a Number is Positive, Negative, or Zero</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    if (num &gt; 0) {
+        printf("%d is a positive number.\n", num);
+    } else if (num &lt; 0) {
+        printf("%d is a negative number.\n", num);
+    } else {
+        printf("The number is zero.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\PNZ.exe
+Enter a number: 2004
+2004 is a positive number.
+Process exited after 10.53 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 12</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 3 • if-else-if Statement</div>
+        </div>
+        <span class="chip">3b • Largest of 3</span>
+      </div>
+      <h2 class="post-title">3b. Find the Largest Among Three Numbers</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    if (a &gt;= b &amp;&amp; a &gt;= c) {
+        printf("The largest number is %d.\n", a);
+    } else if (b &gt;= a &amp;&amp; b &gt;= c) {
+        printf("The largest number is %d.\n", b);
+    } else {
+        printf("The largest number is %d.\n", c);
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Select C:\DAY SCIENCE 307 BHABISHEK DULAL\largest.exe
+Enter three numbers: 445
+560
+321
+The largest number is 560.
+Process exited after 18.44 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 13</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 3 • if-else-if Statement</div>
+        </div>
+        <span class="chip">3c • Profit / Loss</span>
+      </div>
+      <h2 class="post-title">3c. Determine Profit, Loss, or No Gain / No Loss</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    float CP, SP;
+    printf("Enter Cost Price: ");
+    scanf("%f", &amp;CP);
+    printf("Enter Selling Price: ");
+    scanf("%f", &amp;SP);
+    if (SP &gt; CP) {
+        printf("Profit of %.2f\n", SP - CP);
+    } else if (SP &lt; CP) {
+        printf("Loss of %.2f\n", CP - SP);
+    } else {
+        printf("No profit, no loss.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\PorL.exe
+Enter Cost Price: 550
+Enter Selling Price: 560
+Profit of 10.00
+Process exited after 9.456 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 14</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 3 • if-else-if Statement</div>
+        </div>
+        <span class="chip">3d • Triangle Type</span>
+      </div>
+      <h2 class="post-title">3d. Check the Type of a Triangle</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c;
+    printf("Enter three sides of a triangle: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    if (a == b &amp;&amp; b == c) {
+        printf("Equilateral Triangle\n");
+    } else if (a == b || b == c || a == c) {
+        printf("Isosceles Triangle\n");
+    } else {
+        printf("Scalene Triangle\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL Types Of Tri.exe
+Enter three sides of a triangle: 12
+12
+12
+Equilateral Triangle
+Process exited after 9.463 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 15</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 3 • if-else-if Statement</div>
+        </div>
+        <span class="chip">3e • Quadratic Roots</span>
+      </div>
+      <h2 class="post-title">3e. Display the Real Roots of a Quadratic Equation</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main() {
+    float a, b, c, d, r1, r2;
+    printf("Enter a, b, c: ");
+    scanf("%f %f %f", &amp;a, &amp;b, &amp;c);
+    d = b * b - 4 * a * c;
+    if (d &gt; 0) {
+        r1 = (-b + sqrt(d)) / (2 * a);
+        r2 = (-b - sqrt(d)) / (2 * a);
+        printf("Roots are Real. They are: %.2f, %.2f\n", r1, r2);
+    } else if (d == 0) {
+        r1 = r2 = -b / (2 * a);
+        printf("Real and Equal Roots: %.2f\n", r1);
+    } else {
+        printf("No real roots\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\QE1.exe
+Enter Coefficients: 1
+-3
+2
+Roots are Real. They are: 2.00, 1.00
+Process exited after 7.432 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 16</span></div>
+    </article>
+
+    <!-- SECTION 4: NESTED IF -->
+    <div class="section-banner" id="nested-sec">
+      <span>4. Nested if-else Statements</span>
+      <span>Programs 4a–4b</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 4 • Nested if Statement</div>
+        </div>
+        <span class="chip">4a • Largest &amp; Smallest</span>
+      </div>
+      <h2 class="post-title">4a. Find the Largest and Smallest Among Three Numbers</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c, largest, smallest;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+
+    // Finding the largest number
+    if (a &gt;= b) {
+        if (a &gt;= c)
+            largest = a;
+        else
+            largest = c;
+    } else {
+        if (b &gt;= c)
+            largest = b;
+        else
+            largest = c;
+    }
+
+    // Finding the smallest number
+    if (a &lt;= b) {
+        if (a &lt;= c)
+            smallest = a;
+        else
+            smallest = c;
+    } else {
+        if (b &lt;= c)
+            smallest = b;
+        else
+            smallest = c;
+    }
+
+    printf("Largest number: %d\n", largest);
+    printf("Smallest number: %d\n", smallest);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\LargeSmallNested.exe
+Enter three numbers: 21
+12
+14
+Largest number: 21
+Smallest number: 12
+Process exited after 8.482 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 17–18</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 4 • Nested if Statement</div>
+        </div>
+        <span class="chip">4b • Total, GPA &amp; Grade</span>
+      </div>
+      <h2 class="post-title">4b. Calculate Total Marks, GPA, and Grade</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    float sub1, sub2, sub3, sub4, sub5, total, gpa;
+    printf("Enter marks for five subjects (out of 100):\n");
+    scanf("%f %f %f %f %f", &amp;sub1, &amp;sub2, &amp;sub3, &amp;sub4, &amp;sub5);
+
+    if (sub1 &gt;= 0 &amp;&amp; sub1 &lt;= 100 &amp;&amp; sub2 &gt;= 0 &amp;&amp; sub2 &lt;= 100 &amp;&amp;
+        sub3 &gt;= 0 &amp;&amp; sub3 &lt;= 100 &amp;&amp; sub4 &gt;= 0 &amp;&amp; sub4 &lt;= 100 &amp;&amp;
+        sub5 &gt;= 0 &amp;&amp; sub5 &lt;= 100) {
+        total = sub1 + sub2 + sub3 + sub4 + sub5;
+        gpa = (total / 500) * 4;
+
+        if (sub1 &gt;= 40 &amp;&amp; sub2 &gt;= 40 &amp;&amp; sub3 &gt;= 40 &amp;&amp; sub4 &gt;= 40 &amp;&amp; sub5 &gt;= 40) {
+            printf("\nTotal Marks: %.2f\n", total);
+            printf("GPA: %.2f\n", gpa);
+            if (gpa &gt;= 3.6) {
+                printf("Grade: A+\n");
+            } else {
+                if (gpa &gt;= 3.2) {
+                    printf("Grade: A\n");
+                } else {
+                    if (gpa &gt;= 2.8) {
+                        printf("Grade: B+\n");
+                    } else {
+                        if (gpa &gt;= 2.4) {
+                            printf("Grade: B\n");
+                        } else {
+                            printf("Grade: C\n");
+                        }
+                    }
+                }
+            }
+        } else {
+            printf("\nFailed! One or more subjects have marks below 40.\n");
+        }
+    } else {
+        printf("\nInvalid input! Marks should be between 0 and 100.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL RESULT.exe
+Enter marks for five subjects (out of 100):
+99
+98
+97
+96
+95
+Total Marks: 485.00
+GPA: 3.88
+Grade: A+
+Process exited after 13.85 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 19–20</span></div>
+    </article>
+
+    <!-- SECTION 5: TERNARY OPERATOR -->
+    <div class="section-banner" id="ternary-sec">
+      <span>5. Conditional (Ternary) Operator</span>
+      <span>Programs 5a–5c</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 5 • Ternary Operator (?:)</div>
+        </div>
+        <span class="chip">5a • Odd / Even</span>
+      </div>
+      <h2 class="post-title">5a. Check Whether a Number is Odd or Even (Ternary)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    (num % 2 == 0) ? printf("Even\n") : printf("Odd\n");
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\OorE_by_ternory.exe
+Enter a number: 14
+Even
+Process exited after 3.426 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 21</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 5 • Ternary Operator (?:)</div>
+        </div>
+        <span class="chip">5b • + / - / 0</span>
+      </div>
+      <h2 class="post-title">5b. Check if a Number is Positive, Negative, or Zero (Ternary)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    (num &gt; 0) ? printf("Positive\n") : ((num &lt; 0) ? printf("Negative\n") : printf("Zero\n"));
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\NP0byTernary.exe
+Enter a number: 14
+Positive
+Process exited after 4.381 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 22</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 5 • Ternary Operator (?:)</div>
+        </div>
+        <span class="chip">5c • Middle Number</span>
+      </div>
+      <h2 class="post-title">5c. Find the Middle Number Among Three Numbers (Ternary)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a, b, c, middle;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    middle = (a &gt; b) ? ((a &lt; c) ? a : ((b &gt; c) ? b : c)) : ((b &lt; c) ? b : ((a &gt; c) ? a : c));
+    printf("Middle number: %d\n", middle);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\middlenumByTernary.exe
+Enter three numbers: 12
+14
+16
+Middle number: 14
+Process exited after 12.67 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 23</span></div>
+    </article>
+
+    <!-- SECTION 6: SWITCH CASE -->
+    <div class="section-banner" id="switch-sec">
+      <span>6. Switch Case Statements</span>
+      <span>Programs 6a–6d</span>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 6 • Switch Case</div>
+        </div>
+        <span class="chip">6a • Day of Week</span>
+      </div>
+      <h2 class="post-title">6a. Print the Corresponding Day of the Week (1–7)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int day;
+    printf("Enter a number (1-7): ");
+    scanf("%d", &amp;day);
+    switch (day) {
+        case 1: printf("Sunday\n"); break;
+        case 2: printf("Monday\n"); break;
+        case 3: printf("Tuesday\n"); break;
+        case 4: printf("Wednesday\n"); break;
+        case 5: printf("Thursday\n"); break;
+        case 6: printf("Friday\n"); break;
+        case 7: printf("Saturday\n"); break;
+        default: printf("Invalid input! Enter a number between 1 and 7.\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\DaysBySwitch.exe
+Enter a number (1-7): 5
+Thursday
+Process exited after 3.62 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 24</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 6 • Switch Case</div>
+        </div>
+        <span class="chip">6b • Integer Menu</span>
+      </div>
+      <h2 class="post-title">6b. Menu-Driven Arithmetic Operations (Integers)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int choice, num1, num2, result;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;num1, &amp;num2);
+    printf("\nSelect an operation:\n");
+    printf("1: Addition\n");
+    printf("2: Subtraction\n");
+    printf("3: Multiplication\n");
+    printf("4: Division\n");
+    printf("5: Modulus\n");
+    printf("Enter your choice: ");
+    scanf("%d", &amp;choice);
+    switch (choice) {
+        case 1:
+            result = num1 + num2;
+            printf("\nResult: %d\n", result);
+            break;
+        case 2:
+            result = num1 - num2;
+            printf("\nResult: %d\n", result);
+            break;
+        case 3:
+            result = num1 * num2;
+            printf("\nResult: %d\n", result);
+            break;
+        case 4:
+            if (num2 != 0) {
+                printf("\nResult: %.2f\n", (float)num1 / num2);
+            } else {
+                printf("\nError! Division by zero.\n");
+            }
+            break;
+        case 5:
+            if (num2 != 0) {
+                result = num1 % num2;
+                printf("\nResult: %d\n", result);
+            } else {
+                printf("\nError! Modulus by zero.\n");
+            }
+            break;
+        default:
+            printf("\nInvalid choice!\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\Arithmeticoperation.exe
+Enter two numbers: 12
+14
+Select an operation:
+1: Addition
+2: Subtraction
+3: Multiplication
+4: Division
+5: Modulus
+Enter your choice: 4
+Result: 0.86
+Process exited after 22.74 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 25–26</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 6 • Switch Case</div>
+        </div>
+        <span class="chip">6c • Character Menu</span>
+      </div>
+      <h2 class="post-title">6c. Menu-Driven Arithmetic Operations (Character Input)</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    char op;
+    float num1, num2, result;
+    printf("Enter two numbers: ");
+    scanf("%f %f", &amp;num1, &amp;num2);
+    printf("Enter operation (+, -, *, /, %%): ");
+    scanf(" %c", &amp;op); // Space before %c to avoid input issues
+    switch (op) {
+        case '+':
+            result = num1 + num2;
+            printf("\nResult: %.2f\n", result);
+            break;
+        case '-':
+            result = num1 - num2;
+            printf("\nResult: %.2f\n", result);
+            break;
+        case '*':
+            result = num1 * num2;
+            printf("\nResult: %.2f\n", result);
+            break;
+        case '/':
+            if (num2 != 0) {
+                result = num1 / num2;
+                printf("\nResult: %.2f\n", result);
+            } else {
+                printf("\nError! Division by zero.\n");
+            }
+            break;
+        case '%':
+            if ((int)num2 != 0) {
+                printf("\nResult: %d\n", (int)num1 % (int)num2);
+            } else {
+                printf("\nError! Modulus by zero.\n");
+            }
+            break;
+        default:
+            printf("\nInvalid operation!\n");
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\Menubychar.exe
+Enter two numbers: 12
+14
+Enter operation (+, -, *, /, %): +
+Result: 26.00
+Process exited after 17.38 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 27–28</span></div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Section 6 • Switch Case</div>
+        </div>
+        <span class="chip">6d • Rectangle Menu</span>
+      </div>
+      <h2 class="post-title">6d. Menu-Driven Program for Area and Perimeter of a Rectangle</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    float length, breadth, area, perimeter;
+    int choice;
+    printf("Enter the length and breadth of the rectangle: ");
+    scanf("%f %f", &amp;length, &amp;breadth);
+    do {
+        printf("\nSelect an option:\n");
+        printf("1: Area of Rectangle\n");
+        printf("2: Perimeter of Rectangle\n");
+        printf("3: Exit Program\n");
+        printf("Enter your choice: ");
+        scanf("%d", &amp;choice);
+        switch (choice) {
+            case 1:
+                area = length * breadth;
+                printf("\nResult: Area = %.2f\n", area);
+                break;
+            case 2:
+                perimeter = 2 * (length + breadth);
+                printf("\nResult: Perimeter = %.2f\n", perimeter);
+                break;
+            case 3:
+                printf("\nExiting program. Thank you!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Please select a valid option.\n");
+        }
+    } while (choice != 3);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\DAY SCIENCE 307 BHABISHEK DULAL\InteractiveProgram.exe
+Enter the length and breadth of the rectangle: 12
+14
+Select an option:
+1: Area of Rectangle
+2: Perimeter of Rectangle
+3: Exit Program
+Enter your choice: 3
+Exiting program. Thank you!
+Process exited after 111.4 seconds with return value 0
+Press any key to continue</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Pages 29–30</span></div>
+    </article>
+
+    <!-- CONCLUSION -->
+    <article class="post">
+      <div class="post-head">
+        <div>
+          <div class="author-name">Bhabishek Dulal</div>
+          <div class="author-meta">Summary Note • Branching Statements</div>
+        </div>
+        <span class="chip">Conclusion</span>
+      </div>
+      <h2 class="post-title">Conclusion</h2>
+      <p class="post-copy">Branching statements play a crucial role in programming by allowing the execution of different code blocks based on specific conditions. In C, branching is implemented using <code>if</code>, <code>if-else</code>, <code>if-else-if</code>, <code>nested if</code>, <code>switch case</code>, and conditional (ternary) operators, helping control program flow efficiently and build logical, readable solutions.</p>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Page 31</span></div>
+    </article>
+  </main>
+</body>
+</html>
