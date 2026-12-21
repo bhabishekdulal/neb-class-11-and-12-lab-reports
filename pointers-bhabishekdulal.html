@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pointers in C | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --r-50: #fef2f2;
+      --r-100: #fee2e2;
+      --r-200: #fecaca;
+      --r-500: #dc2626;
+      --r-600: #b91c1c;
+      --r-700: #991b1b;
+      --r-900: #450a0a;
+      --r-950: #240505;
+      --ink: #f8fafc;
+      --muted: #fca5a5;
+      --surface: #140708;
+      --surface-2: #1f0a0c;
+      --border: #5c161c;
+      --code-bg: #0c0405;
+      --code-ink: #fee2e2;
+      --term-bg: #050202;
+      --term-ink: #fef2f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #450a0a 0%, #140506 55%, #070202 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(220, 38, 38, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(15, 4, 5, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--r-500), var(--r-900));
+      color: #fff;
+      border: 1px solid #ef4444;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(185, 28, 28, 0.35);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: #fecaca;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fecaca;
+    }
+
+    .nav-pills a:hover { border-color: var(--r-500); background: var(--r-900); }
+
+    .feed {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Split Hero Card (New UI) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-main {
+      background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 60%, #1c0506 100%);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: rgba(254, 202, 202, 0.14);
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      color: #fecaca;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #fef2f2;
+      color: var(--r-900);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero-main h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; color: #fff; }
+    .hero-main p { font-size: 0.93rem; color: #fecaca; opacity: 0.92; }
+
+    .hero-side {
+      background: var(--surface-2);
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-content: center;
+    }
+
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .meta-k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 800; }
+    .meta-v { font-size: 0.92rem; font-weight: 800; color: #fff; margin-top: 3px; }
+
+    /* Section Divider */
+    .section-rail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, var(--r-900), var(--r-700));
+      border: 1px solid var(--border);
+      border-left: 5px solid #ef4444;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    /* Program / Theory Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .chip {
+      background: var(--r-900);
+      color: #fecaca;
+      border: 1px solid #991b1b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .copy { font-size: 0.92rem; line-height: 1.65; color: #e2e8f0; margin-bottom: 10px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .panel h3 { font-size: 0.94rem; font-weight: 800; color: #fca5a5; margin-bottom: 6px; }
+    .panel ul { padding-left: 18px; font-size: 0.89rem; color: #e2e8f0; line-height: 1.58; }
+    .panel li { margin-bottom: 4px; }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fca5a5;
+      margin: 9px 0 4px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid var(--border);
+      border-left: 4px solid #ef4444;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.54;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border: 1px solid #3f1116;
+      border-left: 4px solid #b91c1c;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.79rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-side { border-left: none; border-top: 1px solid var(--border); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(153, 27, 27, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .card, .hero, .section-rail { break-inside: avoid; box-shadow: none !important; background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+      .hero-main, .hero-side, .panel { background: #fef2f2 !important; color: #450a0a !important; border-color: #fecaca !important; }
+      .card-title, .hero-main h1, .meta-v, .section-rail { color: #450a0a !important; }
+      .section-rail { background: #fee2e2 !important; }
+      pre.code-block { background: #fff7ed !important; color: #450a0a !important; border-color: #b91c1c !important; }
+      pre.out-block { background: #0f172a !important; color: #f8fafc !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">CrimsonDeck • C Pointers</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#programs">Programs (1–5)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- SPLIT HERO CARD -->
+    <section class="hero">
+      <div class="hero-main">
+        <div class="hero-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="tag">NEB CLASS 12 • C PROGRAMMING • © Bhabishek Dulal</span>
+        </div>
+        <div>
+          <h1>Pointers in C</h1>
+          <p>Bhabishek Dulal • St. Lawrence College • Addresses, Dereferencing, Arrays &amp; Call by Value/Reference</p>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="meta-box"><div class="meta-k">Grade</div><div class="meta-v">XII</div></div>
+        <div class="meta-box"><div class="meta-k">Roll No</div><div class="meta-v">6</div></div>
+        <div class="meta-box"><div class="meta-k">Faculty</div><div class="meta-v">Day Science</div></div>
+        <div class="meta-box"><div class="meta-k">Batch</div><div class="meta-v">2081/82</div></div>
+      </div>
+    </section>
+
+    <!-- THEORY -->
+    <article class="card" id="theory">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Pointer Fundamentals, Merits &amp; Demerits</div>
+          <div class="card-sub">Submitted To: Rajaram Thapa • Assigned: 2082/09/14 • Submitted: 2082/09/21</div>
+        </div>
+        <span class="chip">Core Theory</span>
+      </div>
+      <p class="copy">A pointer in C is a variable that stores the memory address of another variable. With <code>int x = 10; int *p = &amp;x;</code>, <code>p</code> holds the address of <code>x</code>, <code>&amp;x</code> yields its memory location, and <code>*p</code> dereferences the stored value (<code>10</code>).</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Merits (Advantages)</h3>
+          <ul>
+            <li>Efficient direct memory access.</li>
+            <li>Dynamic memory allocation (<code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code>).</li>
+            <li>Fast array and string manipulation.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Demerits (Disadvantages)</h3>
+          <ul>
+            <li>Higher learning &amp; debugging complexity.</li>
+            <li>Risk of memory leaks if unfreed.</li>
+            <li>Dangling pointers can crash execution.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory</span></div>
+    </article>
+
+    <!-- PROGRAMS -->
+    <div class="section-rail" id="programs">
+      <span>Pointer C Programs</span>
+      <span>Programs 1–5 (with 5a &amp; 5b)</span>
+    </div>
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. Arithmetic Calculations Using Pointers</div>
+          <div class="card-sub">Sum, Difference, Multiplication &amp; Division</div>
+        </div>
+        <span class="chip">program_24.exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    float a, b;
+    float *p1, *p2;
+    printf("Enter two numbers: ");
+    scanf("%f %f", &amp;a, &amp;b);
+    p1 = &amp;a;
+    p2 = &amp;b;
+    printf("\nSum = %.2f", (*p1 + *p2));
+    printf("\nDifference = %.2f", (*p1 - *p2));
+    printf("\nMultiplication = %.2f", (*p1 * *p2));
+    if (*p2 != 0)
+        printf("\nDivision = %.2f", (*p1 / *p2));
+    else
+        printf("\nDivision not possible (division by zero)");
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_24.exe
+Enter two numbers: 23 25
+Sum = 48.00
+Difference = -2.00
+Multiplication = 575.00
+Division = 0.92
+Process exited after 5.959 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 1</span></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">2. Odd or Even Number Using Pointers</div>
+          <div class="card-sub">Modulo Dereference Check</div>
+        </div>
+        <span class="chip">program_25.exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    int *p = &amp;num;
+    printf("Enter a number: ");
+    scanf("%d", &amp;num);
+    if (*p % 2 == 0)
+        printf("%d is Even\n", *p);
+    else
+        printf("%d is Odd\n", *p);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_25.exe
+Enter a number: 64
+64 is Even
+Process exited after 9.514 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 2</span></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">3. Sum and Average of n Natural Numbers Using Pointer</div>
+          <div class="card-sub">Accumulating via *p</div>
+        </div>
+        <span class="chip">program_26.exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int n, sum = 0;
+    int *p = &amp;sum;
+    printf("Enter n: ");
+    scanf("%d", &amp;n);
+    for (int i = 1; i &lt;= n; i++) {
+        *p += i; // sum = sum + i using pointer
+    }
+    float avg = (float)(*p) / n;
+    printf("Sum = %d\n", *p);
+    printf("Average = %.2f\n", avg);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_26.exe
+Enter n: 23
+Sum = 276
+Average = 12.00
+Process exited after 2.379 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 3</span></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">4. Array as a Pointer — Input &amp; Print 5 Elements</div>
+          <div class="card-sub">Pointer Arithmetic &amp; Dereferencing</div>
+        </div>
+        <span class="chip">program_27.exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int arr[5];
+    int *p = arr;
+    printf("Enter 5 elements:\n");
+    for (int i = 0; i &lt; 5; i++) {
+        scanf("%d", (p + i)); // pointer arithmetic
+    }
+    printf("\nYou entered:\n");
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", *(p + i)); // dereferencing pointer
+    }
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_27.exe
+Enter 5 elements:
+1 2 3 4 5
+You entered:
+1 2 3 4 5
+Process exited after 5.14 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 4</span></div>
+    </article>
+
+    <!-- 5a -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">5a. Swap Two Integers — Call by Value</div>
+          <div class="card-sub">Copies Do Not Affect main()</div>
+        </div>
+        <span class="chip">program_28(a).exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+void swapValue(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("\nInside function (Call by Value): a = %d, b = %d", a, b);
+}
+int main() {
+    int x, y;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;x, &amp;y);
+    swapValue(x, y);
+    printf("\nIn main (after Call by Value): x = %d, y = %d\n", x, y);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_28(a).exe
+Enter two numbers: 2 17
+Inside function (Call by Value): a = 17, b = 2
+In main (after Call by Value): x = 2, y = 17
+Process exited after 5.988 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 5a</span></div>
+    </article>
+
+    <!-- 5b -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">5b. Swap Two Integers — Call by Reference</div>
+          <div class="card-sub">Modifies Original Values via Pointers</div>
+        </div>
+        <span class="chip">program_28(b).exe</span>
+      </div>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+void swapReference(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+int main() {
+    int x, y;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;x, &amp;y);
+    swapReference(&amp;x, &amp;y);
+    printf("\nAfter Call by Reference: x = %d, y = %d\n", x, y);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">C:\Users\pc\Contacts\Favorites\Documents\Desktop\bhabishek\program_28(b).exe
+Enter two numbers: 23 34
+After Call by Reference: x = 34, y = 23
+Process exited after 5.989 seconds with return value 0
+Press any key to continue</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Program 5b</span></div>
+    </article>
+  </main>
+</body>
+</html>
