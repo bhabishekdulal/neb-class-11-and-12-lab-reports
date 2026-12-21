@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top PHP Questions for Class 12 NEB Board Exam (100% Asked) — © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-50: #fff0f6;
+      --pink-100: #ffdeeb;
+      --pink-200: #fcc2d7;
+      --pink-300: #faa2c1;
+      --pink-500: #e64980;
+      --pink-600: #d6336c;
+      --pink-700: #a61e4d;
+      --pink-900: #5c0f2b;
+      --code-bg: #24111b;
+      --code-border: #632440;
+      --text-main: #3b1323;
+      --text-muted: #7a3e55;
+      --card-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe3ec 0%, #ffc2d4 45%, #f8a5c2 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .watermark-fixed {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.5rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: rgba(214, 51, 108, 0.08);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1000;
+      user-select: none;
+      text-transform: uppercase;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide {
+      background: var(--card-bg);
+      border: 2px solid var(--pink-200);
+      border-radius: 24px;
+      padding: 36px 40px;
+      margin-bottom: 34px;
+      box-shadow: 0 18px 40px rgba(166, 30, 77, 0.14);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #ff6b9d, #d6336c, #a61e4d);
+    }
+
+    .slide-watermark {
+      position: absolute;
+      bottom: 14px;
+      right: 22px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-600);
+      background: var(--pink-100);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-200);
+      opacity: 0.9;
+    }
+
+    .pdf-top-card {
+      background: var(--card-bg);
+      border: 2px solid var(--pink-200);
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 30px rgba(166, 30, 77, 0.12);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-top-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #ff6b9d, #d6336c);
+    }
+
+    .pdf-top-card h2 {
+      margin-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    .pdf-top-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pink, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-pink {
+      background: var(--pink-600);
+      color: #fff;
+    }
+
+    .btn-pink:hover {
+      background: var(--pink-700);
+    }
+
+    .btn-ghost {
+      background: var(--pink-100);
+      color: var(--pink-700);
+      border: 1px solid var(--pink-300);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 56px 40px;
+      background: linear-gradient(145deg, #d6336c 0%, #a61e4d 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .hero::before {
+      background: linear-gradient(90deg, #ffdeeb, #ffffff, #fcc2d7);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: #fff;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .cta-pill {
+      background: #fff;
+      color: var(--pink-700);
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .cta-pill.outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: none;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--pink-100);
+      color: var(--pink-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      color: var(--pink-900);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      color: var(--pink-700);
+      margin: 18px 0 8px;
+    }
+
+    p, li {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+      .slide {
+        padding: 26px 20px;
+      }
+    }
+
+    .info-box {
+      background: var(--pink-50);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: #ffe3ec;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1.5px solid var(--code-border);
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .output-box {
+      background: #fff5f8;
+      border-left: 5px solid var(--pink-500);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: var(--pink-900);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--pink-200);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--pink-600);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--pink-50);
+    }
+
+    .meta-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 2px solid var(--pink-200);
+      color: var(--pink-900);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .yt-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--pink-100);
+      border: 1.5px dashed var(--pink-500);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--pink-700);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media print {
+      .pdf-top-card { display: none; }
+      body { background: #fff; padding: 0; }
+      .slide { break-inside: avoid; box-shadow: none; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark-fixed">© Bhabishek Dulal</div>
+
+  <div class="container">
+    <!-- TOP SECTION: PHP BOARD EXAM GUIDE PDF -->
+    <section class="pdf-top-card" id="php-pdf-section" aria-label="PHP PDF Section">
+      <div>
+        <span class="section-tag">PHP PDF Guide</span>
+        <h2>PHP Board Exam Guide PDF</h2>
+        <p>Print or save all slides below as a clean PHP + MySQLi study PDF. Copyright © Bhabishek Dulal.</p>
+      </div>
+      <div class="pdf-actions">
+        <button class="btn-pink" onclick="window.print()">Export / Save PHP PDF</button>
+        <a class="btn-ghost" href="#slide-q1">Jump to Q&amp;A</a>
+      </div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 1: THUMBNAIL / INTRO -->
+    <section class="slide hero">
+      <div class="badge">NEB CLASS 12 COMPUTER SCIENCE • 100% VVI</div>
+      <h1>Top PHP Questions for Class 12 NEB Board Exam (100% Asked!)</h1>
+      <p>Complete PHP + MySQLi Lab Guide with OOP &amp; Procedural Code, CRUD Operations, Outputs &amp; Exam Tips — © Bhabishek Dulal</p>
+      <div class="cta-row">
+        <div class="cta-pill">👍 Like &amp; Share</div>
+        <div class="cta-pill outline">🔔 Subscribe for More NEB Notes</div>
+        <div class="cta-pill outline">💬 Comment "PHP" for PDF</div>
+      </div>
+      <div class="slide-watermark" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.4);">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 2: INTRODUCTION -->
+    <section class="slide">
+      <span class="section-tag">Foundation Concept</span>
+      <h2>Introduction: Server-Side Scripting, PHP &amp; MySQL</h2>
+      <div class="info-box" style="margin-bottom: 14px;">
+        <strong>Server-Side Scripting:</strong> Code that runs on the web server (not the browser) to generate dynamic content. The server processes the script and sends HTML to the user's browser—enabling database interaction, user authentication, and personalized content while keeping source code hidden.
+      </div>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>PHP (Hypertext Preprocessor)</h3>
+          <p>Open-source server-side scripting language embedded in HTML to create dynamic web pages.</p>
+          <ul>
+            <li><strong>Features:</strong> Easy to learn (C-like syntax), Open source, Cross-platform (Windows, Linux, macOS).</li>
+            <li><strong>Uses:</strong> CMS (WordPress, Drupal), E-commerce (Magento, WooCommerce), Web apps &amp; social networks.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>MySQL (RDBMS)</h3>
+          <p>Open-source relational database management system using SQL to store, organize, and retrieve data in tables.</p>
+          <ul>
+            <li><strong>Features:</strong> Relational tables, Fast &amp; scalable, Secure access control.</li>
+            <li><strong>Uses:</strong> User profiles/posts/comments, E-commerce inventory/orders, Content management.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="yt-bar">
+        <span>📌 Save this slide for revision!</span>
+        <span>© Bhabishek Dulal • Class 12 'A'</span>
+      </div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 3: Q1 -->
+    <section class="slide" id="slide-q1">
+      <span class="section-tag">Question 1 • Very Important</span>
+      <h2>1. Explain the steps involved in connecting a server-side PHP script to a database.</h2>
+      <ol>
+        <li><strong>Establish Connection:</strong> Use database credentials (hostname, username, password, database name) to create a connection.</li>
+        <li><strong>Select Database:</strong> Choose the specific database to work with (if not specified during connection).</li>
+        <li><strong>Execute Queries:</strong> Run SQL commands (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) through the connection.</li>
+        <li><strong>Process Results:</strong> Handle the data returned from queries.</li>
+        <li><strong>Close Connection:</strong> Terminate the database connection when done (optional, but recommended).</li>
+      </ol>
+      <div class="yt-bar">
+        <span>💡 Exam Tip: Write these 5 bullet points clearly for full marks!</span>
+        <span>© Bhabishek Dulal</span>
+      </div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 4: Q2 OOP -->
+    <section class="slide">
+      <span class="section-tag">Question 2A • MySQLi OOP</span>
+      <h2>2. Database Connectivity in PHP (Object-Oriented Approach)</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+echo "Connected successfully (OOP style)";
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Connected successfully (OOP style)</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 5: Q2 Procedural -->
+    <section class="slide">
+      <span class="section-tag">Question 2B • MySQLi Procedural</span>
+      <h2>2. Database Connectivity in PHP (Procedural Approach)</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = mysqli_connect($host, $username, $password, $database);
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+echo "Connected successfully (Procedural style)";
+
+mysqli_close($conn);
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Connected successfully (Procedural style)</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 6: Q3 Create DB -->
+    <section class="slide">
+      <span class="section-tag">Question 3 • Create Database</span>
+      <h2>3. Write a PHP program to create a database named <code>XIIA</code>.</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+
+$conn = new mysqli($host, $username, $password);
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "CREATE DATABASE IF NOT EXISTS XIIA";
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Database XIIA created successfully";
+} else {
+    echo "Error creating database: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Database XIIA created successfully</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 7: Q4 Create Table -->
+    <section class="slide">
+      <span class="section-tag">Question 4 • Create Table</span>
+      <h2>4. Write a PHP program to create a table named <code>students</code>.</h2>
+      <p>Fields: <code>roll</code>, <code>name</code>, <code>address</code>, and <code>contact</code>.</p>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "CREATE TABLE IF NOT EXISTS students (
+    roll INT(10) PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    address VARCHAR(100),
+    contact VARCHAR(15)
+)";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Table 'students' created successfully";
+} else {
+    echo "Error creating table: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Table 'students' created successfully</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 8: Q5 Insert -->
+    <section class="slide">
+      <span class="section-tag">Question 5 • INSERT Records</span>
+      <h2>5. Write a PHP program to insert 5 records into <code>students</code> table.</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "INSERT INTO students (roll, name, address, contact) VALUES
+    (101, 'Rajesh Kumar', 'Kathmandu, Nepal', '9841234567'),
+    (102, 'Sita Sharma', 'Lalitpur, Nepal', '9851234568'),
+    (103, 'Amit Thapa', 'Bhaktapur, Nepal', '9861234569'),
+    (104, 'Priya Gurung', 'Pokhara, Nepal', '9871234570'),
+    (105, 'Suresh Rai', 'Patan, Nepal', '9881234571')";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "5 records inserted successfully";
+} else {
+    echo "Error inserting records: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> 5 records inserted successfully</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 9: Q6 Select -->
+    <section class="slide">
+      <span class="section-tag">Question 6 • SELECT Records</span>
+      <h2>6. Retrieve and display all records from the <code>students</code> table.</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "SELECT * FROM students";
+$result = $conn-&gt;query($sql);
+
+if ($result-&gt;num_rows &gt; 0) {
+    echo "&lt;table border='1' cellpadding='10'&gt;";
+    echo "&lt;tr&gt;&lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Address&lt;/th&gt;&lt;th&gt;Contact&lt;/th&gt;&lt;/tr&gt;";
+    while ($row = $result-&gt;fetch_assoc()) {
+        echo "&lt;tr&gt;&lt;td&gt;" . $row["roll"] . "&lt;/td&gt;&lt;td&gt;" . $row["name"] . "&lt;/td&gt;&lt;td&gt;" . $row["address"] . "&lt;/td&gt;&lt;td&gt;" . $row["contact"] . "&lt;/td&gt;&lt;/tr&gt;";
+    }
+    echo "&lt;/table&gt;";
+} else {
+    echo "0 results found";
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <table>
+        <thead>
+          <tr><th>Roll</th><th>Name</th><th>Address</th><th>Contact</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>101</td><td>Rajesh Kumar</td><td>Kathmandu, Nepal</td><td>9841234567</td></tr>
+          <tr><td>102</td><td>Sita Sharma</td><td>Lalitpur, Nepal</td><td>9851234568</td></tr>
+          <tr><td>103</td><td>Amit Thapa</td><td>Bhaktapur, Nepal</td><td>9861234569</td></tr>
+          <tr><td>104</td><td>Priya Gurung</td><td>Pokhara, Nepal</td><td>9871234570</td></tr>
+          <tr><td>105</td><td>Suresh Rai</td><td>Patan, Nepal</td><td>9881234571</td></tr>
+        </tbody>
+      </table>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 10: Q7 Update -->
+    <section class="slide">
+      <span class="section-tag">Question 7 • UPDATE Record</span>
+      <h2>7. Update a record in the <code>students</code> table using <code>WHERE</code>.</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "UPDATE students
+        SET name = 'Rajesh Kumar Sharma',
+            address = 'Thamel, Kathmandu',
+            contact = '9841111111'
+        WHERE roll = 101";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Record updated successfully";
+} else {
+    echo "Error updating record: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Record updated successfully (Roll 101 → Rajesh Kumar Sharma, Thamel, Kathmandu, 9841111111)</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 11: Q8 Delete -->
+    <section class="slide">
+      <span class="section-tag">Question 8 • DELETE Record</span>
+      <h2>8. Delete a record from the <code>students</code> table using <code>WHERE</code>.</h2>
+      <pre><code>&lt;?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "XIIA";
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "DELETE FROM students WHERE roll = 101";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Record deleted successfully";
+} else {
+    echo "Error deleting record: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+      <div class="output-box"><strong>Output:</strong> Record deleted successfully</div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <!-- SLIDE 12: CONCLUSION -->
+    <section class="slide">
+      <span class="section-tag">Summary &amp; Best Practices</span>
+      <h2>Conclusion</h2>
+      <p>This guide covers PHP database connectivity with MySQLi (OOP and Procedural) and core CRUD operations (<code>CREATE</code>, <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p>
+      <ul>
+        <li>Always close connections and validate inputs in real-world apps.</li>
+        <li>Use prepared statements or PDO to protect against SQL injection.</li>
+      </ul>
+      <div class="yt-bar">
+        <span>© Bhabishek Dulal • St. Lawrence College Lab Guide</span>
+        <span>Like • Share • Subscribe</span>
+      </div>
+      <div class="slide-watermark">© Bhabishek Dulal</div>
+    </section>
+
+    <footer class="meta-footer">
+      Copyright © Bhabishek Dulal • PHP + MySQLi Class 12 NEB Guide
+    </footer>
+  </div>
+</body>
+</html>
