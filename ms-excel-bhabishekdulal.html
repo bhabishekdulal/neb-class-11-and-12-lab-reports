@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Excel Study Guide — Invoice Bill &amp; Grade Sheet | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g-50: #f0fdf4;
+      --g-100: #dcfce7;
+      --g-200: #bbf7d0;
+      --g-500: #16a34a;
+      --g-600: #15803d;
+      --g-700: #166534;
+      --g-900: #14532d;
+      --ink: #0f172a;
+      --muted: #3f6212;
+      --surface: #ffffff;
+      --border: #86efac;
+      --formula-bg: #052e16;
+      --formula-ink: #dcfce7;
+      --sheet-head: #14532d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, #dcfce7 0%, #f0fdf4 52%, #bbf7d0 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark (Teacher / Educator Edition) */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.1rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(21, 128, 61, 0.085);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Sticky Topbar: Save PDF on the left */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border);
+      margin: -20px -14px 22px;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--g-600), var(--g-900));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--g-900);
+      font-size: 1.04rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--g-50);
+      color: var(--g-900);
+    }
+
+    .nav-pills a:hover { background: var(--g-100); }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 32px rgba(20, 83, 45, 0.1);
+    }
+
+    .cover {
+      background: linear-gradient(130deg, #16a34a 0%, #15803d 55%, #14532d 100%);
+      padding: 30px 26px 26px;
+      color: #fff;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-pdf-hero {
+      background: #ffffff;
+      color: var(--g-900);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cover h1 { font-size: 1.78rem; font-weight: 800; line-height: 1.24; margin-bottom: 6px; }
+    .cover p { font-size: 0.95rem; opacity: 0.96; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 16px 22px;
+      background: var(--g-50);
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 800; }
+    .stat-v { font-size: 0.92rem; font-weight: 800; color: var(--g-900); margin-top: 2px; }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(90deg, var(--g-700), var(--g-500));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin: 22px 0 14px;
+      font-weight: 800;
+      font-size: 1.03rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.2);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.07);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.12rem; font-weight: 800; color: var(--g-900); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .chip {
+      background: var(--g-100);
+      color: var(--g-900);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .copy, li { font-size: 0.92rem; line-height: 1.62; color: var(--ink); }
+    ul { padding-left: 18px; margin-top: 6px; }
+    li { margin-bottom: 4px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .box {
+      background: var(--g-50);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .box h3 { font-size: 0.95rem; font-weight: 800; color: var(--g-700); margin-bottom: 6px; }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--g-700);
+      margin: 12px 0 6px;
+    }
+
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.sheet th, table.sheet td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table.sheet th {
+      background: var(--sheet-head);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.sheet tr.total-row td {
+      background: var(--g-50);
+      font-weight: 800;
+      color: var(--g-900);
+    }
+
+    table.sheet tr.grand-row td {
+      background: var(--g-100);
+      font-weight: 800;
+      color: var(--g-900);
+    }
+
+    .invoice-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--g-50);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    pre.formula-box {
+      background: var(--formula-bg);
+      color: var(--formula-ink);
+      border-left: 4px solid var(--g-500);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.56;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 8px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--g-100);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--g-700);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 720px) {
+      .hero-grid, .two-col, .invoice-meta { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-hero { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.3rem;
+        font-weight: 800;
+        color: rgba(21, 128, 61, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .container { max-width: 100% !important; }
+      .card, .hero, .section-banner { break-inside: avoid; box-shadow: none !important; }
+      .cover, .section-banner, table.sheet th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.formula-box { background: #dcfce7 !important; color: #14532d !important; border: 1px solid #15803d !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal • /div>
+  <div class="pdf-wm">© Bhabishek Dulal • </div>
+
+  <!-- STICKY TOPBAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">EmeraldDeck • MS Excel</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#basics">Basics &amp; Refs</a>
+        <a href="#functions">Functions</a>
+        <a href="#invoice">Lab 1: Invoice</a>
+        <a href="#marksheet">Lab 2: Mark Sheet</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- COVER -->
+    <section class="hero">
+      <div class="cover">
+        <div class="cover-top">
+          <button class="btn-pdf-hero" onclick="window.print()">Save / Export PDF</button>
+          <span class="tag">NEB CLASS 11 • SUBJECT CODE 4271 • © Bhabishek Dulal</span>
+        </div>
+        <h1>MS Excel Complete Study Guide — Invoice Bill &amp; Grade Sheet</h1>
+        <p>Combined Educator Edition • Spreadsheet Theory, References, Functions, Formulas &amp; Exact Outputs</p>
+      </div>
+      <div class="hero-grid">
+        <div class="stat"><div class="stat-k">Extensions</div><div class="stat-v">.xlsx / .xls</div></div>
+        <div class="stat"><div class="stat-k">Module 1</div><div class="stat-v">Invoice Bill</div></div>
+        <div class="stat"><div class="stat-k">Module 2</div><div class="stat-v">Grade Sheet</div></div>
+        <div class="stat"><div class="stat-k">Edition</div><div class="stat-v">Teacher Notes</div></div>
+      </div>
+    </section>
+
+    <!-- BASICS & CELL REFERENCES -->
+    <article class="card" id="basics">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Spreadsheet Fundamentals, Interface &amp; Cell References</div>
+          <div class="card-meta">Combined from Lab 1 &amp; Lab 2 Theory</div>
+        </div>
+        <span class="chip">Core Theory</span>
+      </div>
+      <p class="copy">MS-Excel is a spreadsheet application in Microsoft Office (<code>.xlsx</code>, <code>.xls</code>) used for organizing data, running formulas, financial modeling, charts, sorting, and filtering.</p>
+      <div class="two-col">
+        <div class="box">
+          <h3>Terminology &amp; Interface</h3>
+          <ul>
+            <li><strong>Workbook &amp; Worksheet:</strong> Binder of sheets; grid of rows &amp; columns.</li>
+            <li><strong>Cell &amp; Active Cell:</strong> Intersection like <code>C2</code>; active cell is selected.</li>
+            <li><strong>Ribbon, Formula Bar &amp; Name Box:</strong> Commands, formula editor, cell address.</li>
+            <li><strong>Sheet &amp; Status Bars:</strong> Sheet navigation and state indicators.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Cell Reference Types</h3>
+          <ul>
+            <li><strong>Relative (<code>A1</code>, <code>B4</code>):</strong> Shifts automatically when copied.</li>
+            <li><strong>Absolute (<code>$A$2</code>, <code>$G$9</code>):</strong> Fixed via <code>$</code> or <code>F4</code> key.</li>
+            <li><strong>Best Practice:</strong> Use <code>=A3=A1+A2</code> style references rather than hardcoding values.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory 1</span></div>
+    </article>
+
+    <!-- FUNCTIONS -->
+    <article class="card" id="functions">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Essential MS-Excel Functions</div>
+          <div class="card-meta">Syntax &amp; Exam Reference</div>
+        </div>
+        <span class="chip">Formula Library</span>
+      </div>
+      <table class="sheet">
+        <thead>
+          <tr><th>Function</th><th>Syntax</th><th>Example &amp; Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>SUM()</code></td><td><code>=SUM(number1, ...)</code></td><td><code>=SUM(A1:A10)</code> — adds range</td></tr>
+          <tr><td><code>AVERAGE()</code></td><td><code>=AVERAGE(number1, ...)</code></td><td><code>=AVERAGE(B1:B5)</code> — mean value</td></tr>
+          <tr><td><code>COUNT()</code></td><td><code>=COUNT(value1, ...)</code></td><td><code>=COUNT(C1:C20)</code> — numeric cells</td></tr>
+          <tr><td><code>COUNTA()</code></td><td><code>=COUNTA(value1, ...)</code></td><td><code>=COUNTA(D1:D15)</code> — non-empty cells</td></tr>
+          <tr><td><code>IF()</code></td><td><code>=IF(test, true_val, false_val)</code></td><td><code>=IF(E1&gt;10,"High","Low")</code></td></tr>
+          <tr><td><code>MAX() / MIN()</code></td><td><code>=MAX(range)</code> / <code>=MIN(range)</code></td><td>Highest / lowest numeric value</td></tr>
+          <tr><td><code>VLOOKUP()</code></td><td><code>=VLOOKUP(val, tbl, col, FALSE)</code></td><td>Exact vertical table lookup</td></tr>
+        </tbody>
+      </table>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Theory 2</span></div>
+    </article>
+
+    <!-- LAB 1: INVOICE -->
+    <div class="section-banner" id="invoice">
+      <span>Lab 1: Invoice Bill</span>
+      <span>Billing &amp; Tax Formulas</span>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Objectives &amp; Sample Invoice Output</div>
+          <div class="card-meta">Messi Jersey Store • Date: 18/01/2082</div>
+        </div>
+        <span class="chip">VAT 13%</span>
+      </div>
+      <p class="copy">Objectives: structure customer/item data, automate subtotals/discounts/VAT/grand totals, format professionally, minimize errors, and apply spreadsheets to real billing.</p>
+
+      <div class="invoice-meta">
+        <div>
+          <strong>MESSI JERSEY STORE</strong><br>
+          Bhimeshwor-6, Charikot, Dolakha<br>
+          messi_merchandise_bmp6@gmail.com • 049421888
+        </div>
+        <div>
+          <strong>BILL TO:</strong> Bhabishek Dulal<br>
+          bhabishekdulal@gmail.com • Charikot, Dolakha<br>
+          Date: 18/01/2082
+        </div>
+      </div>
+
+      <table class="sheet">
+        <thead>
+          <tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Messi Jersey Home Kit</td><td>2</td><td>1500</td><td>3000</td></tr>
+          <tr><td>Messi Jersey Away Kit</td><td>1</td><td>1600</td><td>1600</td></tr>
+          <tr><td>Messi Socks</td><td>3</td><td>300</td><td>900</td></tr>
+          <tr><td>Messi Cap</td><td>1</td><td>700</td><td>700</td></tr>
+          <tr class="total-row"><td colspan="3">SUBTOTAL</td><td>6200</td></tr>
+          <tr><td colspan="3">DISCOUNT</td><td>200</td></tr>
+          <tr><td colspan="3">VAT (13%)</td><td>806</td></tr>
+          <tr class="grand-row"><td colspan="3">GRAND TOTAL</td><td>6806</td></tr>
+        </tbody>
+      </table>
+
+      <div class="label">Formulas Used in Invoice Bill</div>
+      <pre class="formula-box">1. Total per Item : = QTY * UNIT PRICE          -> 2 * 1500 = 3000
+2. Subtotal       : = SUM(all item totals)      -> 3000 + 1600 + 900 + 700 = 6200
+3. Discount %     : = Subtotal * Discount %     -> ~3.23% * 6200 = 200
+4. VAT (13%)      : = (Subtotal - Discount) * 13% -> (6200 - 200) * 0.13 = 806
+5. Grand Total     : = (Subtotal - Discount) + VAT -> 6000 + 806 = 6806</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Lab 1 Conclusion: Automated error-free billing</span></div>
+    </article>
+
+    <!-- LAB 2: MARKSHEET -->
+    <div class="section-banner" id="marksheet">
+      <span>Lab 2: Grade Sheet / Mark Sheet</span>
+      <span>GPA, Lookup &amp; Conditional Formatting</span>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Objectives &amp; Sample Grade Sheet Output</div>
+          <div class="card-meta">St. Lawrence Secondary School • Chabahil, Kathmandu</div>
+        </div>
+        <span class="chip">GPA 3.14</span>
+      </div>
+      <p class="copy">Objectives: structure student/subject data, compute totals/percentages/averages, apply logical grading, format clearly, and analyze results using sorting/filtering.</p>
+
+      <div class="invoice-meta">
+        <div>
+          <strong>Student:</strong> BHABISHEK DULAL<br>
+          <strong>DOB:</strong> 2064-12-21 B.S.
+        </div>
+        <div>
+          <strong>Symbol No.:</strong> 24306<br>
+          <strong>Student ID:</strong> STLBD337081
+        </div>
+      </div>
+
+      <table class="sheet">
+        <thead>
+          <tr><th>S.N.</th><th>Subjects</th><th>Grade Point</th><th>Grade</th><th>Score</th><th>Highest Grade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>C. NEPALI</td><td>3.6</td><td>A</td><td>61</td><td>A</td></tr>
+          <tr><td>2</td><td>C. ENGLISH</td><td>3.2</td><td>B+</td><td>57</td><td>A+</td></tr>
+          <tr><td>3</td><td>MATHEMATICS</td><td>2.8</td><td>B</td><td>50</td><td>A+</td></tr>
+          <tr><td>4</td><td>PHYSICS</td><td>2.6</td><td>B</td><td>48</td><td>A+</td></tr>
+          <tr><td>5</td><td>CHEMISTRY</td><td>3.2</td><td>B+</td><td>55</td><td>A+</td></tr>
+          <tr><td>6</td><td>COMPUTER SCIENCE (OPT.)</td><td>3.6</td><td>A</td><td>44</td><td>A+</td></tr>
+          <tr class="grand-row"><td colspan="2">GPA: 3.14</td><td colspan="2">GRADE: B+</td><td colspan="2">RANK: 17/347</td></tr>
+        </tbody>
+      </table>
+
+      <div class="label">Formulas Used in Mark Sheet</div>
+      <pre class="formula-box">GPA Calculation  : =SUMPRODUCT(B2:B7, C2:C7) / SUM(C2:C7)
+Final Grade      : =LOOKUP(E2, G2:G9, H2:H9)   (or nested IF)
+Max Score        : =MAX(ScoreRange)
+Pass Count       : =COUNTIF(GradeRange, "&gt;=C")
+Visual Emphasis  : Conditional Formatting on grades/scores</pre>
+      <div class="card-foot"><span>© Bhabishek Dulal</span><span>Lab 2 Conclusion: Automated result analysis</span></div>
+    </article>
+  </main>
+</body>
+</html>
