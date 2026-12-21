@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Handling in C | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fb-bg: #f0f2f5;
+      --fb-surface: #ffffff;
+      --fb-soft: #f7f8fa;
+      --fb-hover: #e4e6eb;
+      --fb-blue: #1877f2;
+      --fb-blue-dark: #166fe5;
+      --fb-blue-tint: #e7f3ff;
+      --fb-ink: #050505;
+      --fb-muted: #65676b;
+      --fb-border: #dadde1;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --term-bg: #090d16;
+      --term-ink: #f8fafc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--fb-bg);
+      color: var(--fb-ink);
+      min-height: 100vh;
+      padding: 0 12px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Web Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.3rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(24, 119, 242, 0.065);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Facebook-style Sticky Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--fb-surface);
+      border-bottom: 1px solid var(--fb-border);
+      margin: 0 -12px 18px;
+      padding: 8px 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fb-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--fb-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--fb-blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-pdf:hover { background: var(--fb-blue-dark); }
+
+    .brand {
+      font-weight: 800;
+      color: var(--fb-ink);
+      font-size: 1rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--fb-soft);
+      color: var(--fb-muted);
+    }
+
+    .nav-pills a:hover {
+      background: var(--fb-blue-tint);
+      color: var(--fb-blue);
+    }
+
+    .feed {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FB Profile Header Card */
+    .profile-card {
+      background: var(--fb-surface);
+      border: 1px solid var(--fb-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .cover-photo {
+      background: linear-gradient(125deg, #1877f2 0%, #0b5ed7 55%, #083d8c 100%);
+      height: 168px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #fff;
+    }
+
+    .cover-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-pdf-cover {
+      background: #fff;
+      color: var(--fb-blue);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .profile-body {
+      padding: 0 22px 16px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: -46px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--fb-blue);
+      border: 4px solid #fff;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.9rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .profile-title h1 { font-size: 1.55rem; font-weight: 800; color: var(--fb-ink); line-height: 1.2; }
+    .profile-title p { font-size: 0.88rem; color: var(--fb-muted); margin-top: 3px; font-weight: 600; }
+
+    .profile-tabs {
+      display: flex;
+      gap: 6px;
+      border-top: 1px solid var(--fb-border);
+      padding-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--fb-soft);
+      color: var(--fb-muted);
+    }
+
+    .tab-pill.active {
+      background: var(--fb-blue-tint);
+      color: var(--fb-blue);
+    }
+
+    /* FB Feed Post Card */
+    .post {
+      background: var(--fb-surface);
+      border: 1px solid var(--fb-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--fb-blue-tint);
+      color: var(--fb-blue);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid #bfd7ff;
+    }
+
+    .post-author { font-weight: 800; font-size: 0.95rem; color: var(--fb-ink); }
+    .post-meta { font-size: 0.78rem; color: var(--fb-muted); }
+
+    .chip {
+      background: var(--fb-blue-tint);
+      color: var(--fb-blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .post-title { font-size: 1.05rem; font-weight: 800; color: var(--fb-ink); margin-bottom: 6px; }
+    .copy { font-size: 0.91rem; line-height: 1.62; color: var(--fb-ink); margin-bottom: 10px; }
+
+    .fn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .fn-item {
+      background: var(--fb-soft);
+      border: 1px solid var(--fb-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .fn-item code { color: var(--fb-blue); font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .box {
+      background: var(--fb-soft);
+      border: 1px solid var(--fb-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .box h3 { font-size: 0.92rem; font-weight: 800; color: var(--fb-blue); margin-bottom: 6px; }
+    .box ul { padding-left: 18px; font-size: 0.87rem; line-height: 1.56; }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--fb-muted);
+      margin: 8px 0 4px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-left: 4px solid var(--fb-blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.79rem;
+      line-height: 1.52;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    pre.out-block {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-left: 4px solid #3b82f6;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .post-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--fb-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--fb-muted);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media (max-width: 680px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .watermark-web, .btn-pdf-cover { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: rgba(24, 119, 242, 0.13);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; padding: 0 !important; }
+      .feed { max-width: 100% !important; }
+      .post, .profile-card { break-inside: avoid; box-shadow: none !important; }
+      .cover-photo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      pre.code-block { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #1877f2 !important; }
+      pre.out-block { background: #0f172a !important; color: #f8fafc !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal</div>
+  <div class="pdf-wm">© Bhabishek Dulal</div>
+
+  <!-- STICKY TOPBAR -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <div class="fb-logo">f</div>
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+        <div class="brand">File Handling Feed</div>
+      </div>
+      <div class="nav-pills">
+        <a href="#theory">Theory</a>
+        <a href="#programs">Programs (1–9)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- PROFILE HEADER -->
+    <section class="profile-card">
+      <div class="cover-photo">
+        <span class="cover-badge">ST. LAWRENCE COLLEGE • NEB XII • © Bhabishek Dulal</span>
+        <button class="btn-pdf-cover" onclick="window.print()">Save / Export PDF</button>
+      </div>
+      <div class="profile-body">
+        <div class="profile-row">
+          <div class="avatar">BD</div>
+          <div class="profile-title">
+            <h1>File Handling in C</h1>
+            <p>Bhabishek Dulal • Roll 6 • Day Science • Batch 2081/82 • </p>
+          </div>
+        </div>
+        <div class="profile-tabs">
+          <span class="tab-pill active">Posts (10)</span>
+          <span class="tab-pill">Assigned: 2082/09/14</span>
+          <span class="tab-pill">Submitted: 2082/09/21</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEORY POST -->
+    <article class="post" id="theory">
+      <div class="post-head">
+        <div class="post-author-wrap">
+          <div class="post-avatar">BD</div>
+          <div>
+            <div class="post-author">Bhabishek Dulal</div>
+            <div class="post-meta">Pinned Lab Note • &lt;stdio.h&gt; • Public</div>
+          </div>
+        </div>
+        <span class="chip">Definition &amp; Modes</span>
+      </div>
+      <h2 class="post-title">File Handling Overview, Functions, Merits &amp; Demerits</h2>
+      <p class="copy">File handling in C creates, opens, reads, writes, and closes files for permanent storage on disk rather than keeping data only in RAM.</p>
+      <div class="fn-grid">
+        <div class="fn-item"><code>fopen()</code> — open a file</div>
+        <div class="fn-item"><code>fprintf(), fscanf()</code> — formatted I/O</div>
+        <div class="fn-item"><code>fread(), fwrite()</code> — binary I/O</div>
+        <div class="fn-item"><code>fclose()</code> — close a file</div>
+        <div class="fn-item"><code>fseek(), ftell()</code> — navigate file</div>
+        <div class="fn-item">Modes: <code>r</code>, <code>w</code>, <code>a</code>, <code>rb</code>, <code>wb</code></div>
+      </div>
+      <div class="two-col">
+        <div class="box">
+          <h3>Merits (Advantages)</h3>
+          <ul>
+            <li>Permanent data storage after exit.</li>
+            <li>Handles large datasets beyond RAM.</li>
+            <li>Easy reading, writing &amp; updates.</li>
+            <li>Data sharing &amp; backup support.</li>
+            <li>Text, binary, log &amp; config files.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Demerits (Disadvantages)</h3>
+          <ul>
+            <li>Slower than RAM access.</li>
+            <li>Risk of corruption on crashes.</li>
+            <li>Requires strict open/close checks.</li>
+            <li>Security &amp; access control risks.</li>
+            <li>Extra logic for structured files.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Theory</span></div>
+    </article>
+
+    <!-- 1 -->
+    <article class="post" id="programs">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">01</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 1 • putc() &amp; getc()</div></div></div>
+        <span class="chip">program_29.exe</span>
+      </div>
+      <h2 class="post-title">1. Write and Read Characters Using putc() and getc()</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp; char ch;
+    fp = fopen("charfile.txt", "w");
+    if (fp == NULL) { printf("Error opening file!"); return 1; }
+    printf("Enter characters (press # to stop): ");
+    while ((ch = getchar()) != '#') putc(ch, fp);
+    fclose(fp);
+    fp = fopen("charfile.txt", "r");
+    if (fp == NULL) { printf("Error opening file!"); return 1; }
+    printf("\nContents of file:\n");
+    while ((ch = getc(fp)) != EOF) putc(ch, stdout);
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Enter characters (press # to stop): bhabishek dulal bishal # neupana
+Contents of file:
+bhabishek dulal bishal
+Process exited after 19.5 seconds with return value 0</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 1</span></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">02</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 2 • putw() &amp; getw()</div></div></div>
+        <span class="chip">program_30.exe</span>
+      </div>
+      <h2 class="post-title">2. Write and Read 5 Integers Using putw() and getw()</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp; int num, i;
+    fp = fopen("intfile.dat", "w");
+    if (fp == NULL) { printf("Error!"); return 1; }
+    printf("Enter 5 integers:\n");
+    for (i = 0; i &lt; 5; i++) { scanf("%d", &amp;num); putw(num, fp); }
+    fclose(fp);
+    fp = fopen("intfile.dat", "r");
+    if (fp == NULL) { printf("Error!"); return 1; }
+    printf("\nNumbers read from file:\n");
+    for (i = 0; i &lt; 5; i++) { num = getw(fp); printf("%d ", num); }
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Enter 5 integers:
+Numbers read from file: 2 3 4 5
+Process exited after 3.795 seconds with return value 0</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 2</span></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">03</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 3 • fwrite() &amp; fread()</div></div></div>
+        <span class="chip">program_31.exe</span>
+      </div>
+      <h2 class="post-title">3. Write and Read Student Record Using Binary I/O</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct student { int roll; char name[20]; float marks; };
+int main() {
+    FILE *fp; struct student s, s2;
+    fp = fopen("student.dat", "wb");
+    if (fp == NULL) { printf("Error!"); return 1; }
+    printf("Enter roll, name, marks: ");
+    scanf("%d %s %f", &amp;s.roll, s.name, &amp;s.marks);
+    fwrite(&amp;s, sizeof(s), 1, fp);
+    fclose(fp);
+    fp = fopen("student.dat", "rb");
+    fread(&amp;s2, sizeof(s2), 1, fp);
+    printf("\nData read from file:\nRoll: %d\nName: %s\nMarks: %.2f\n", s2.roll, s2.name, s2.marks);
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Enter roll, name, marks: 6 Bhabishek 75
+Data read from file:
+Roll: 6
+Name: Bhabishek
+Marks: 75.00</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 3</span></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">04</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 4 • fprintf() &amp; fscanf()</div></div></div>
+        <span class="chip">program_32.exe</span>
+      </div>
+      <h2 class="post-title">4. Write and Read 5 Students Using Formatted File I/O</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp; int roll, i; char name[20]; float per;
+    fp = fopen("stud.txt", "w");
+    if (fp == NULL) { printf("Error!"); return 1; }
+    printf("Enter roll, name and percentage of 5 students:\n");
+    for (i = 0; i &lt; 5; i++) {
+        scanf("%d %s %f", &amp;roll, name, &amp;per);
+        fprintf(fp, "%d %s %.2f\n", roll, name, per);
+    }
+    fclose(fp);
+    fp = fopen("stud.txt", "r");
+    printf("\nData from file:\n");
+    for (i = 0; i &lt; 5; i++) {
+        fscanf(fp, "%d %s %f", &amp;roll, name, &amp;per);
+        printf("%d %s %.2f\n", roll, name, per);
+    }
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">6 bhjfbfhfs 55.00 | 3 fahfhalfha 34.00 | 2 iesuhfshfaf 59.00 | 4 fjsjdh;sdg 69.00 | 5 shf;lksfs 67.00</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 4</span></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">05</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 5 • rename() &amp; remove()</div></div></div>
+        <span class="chip">program_33.exe</span>
+      </div>
+      <h2 class="post-title">5. Demonstrate rename() and remove()</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp = fopen("oldfile.txt", "w");
+    fprintf(fp, "This is a sample file.");
+    fclose(fp);
+    if (rename("oldfile.txt", "newfile.txt") == 0) printf("File renamed successfully.\n");
+    else printf("Rename failed.\n");
+    if (remove("newfile.txt") == 0) printf("File removed successfully.\n");
+    else printf("Remove failed.\n");
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">File renamed successfully.
+File removed successfully.</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 5</span></div>
+    </article>
+
+    <!-- 6 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">06</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 6 • book.txt</div></div></div>
+        <span class="chip">program_34.exe</span>
+      </div>
+      <h2 class="post-title">6. Store 5 Book Records in "book.txt"</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+struct book { char name[30]; int edition; float price; };
+int main() {
+    FILE *fp = fopen("book.txt", "w");
+    if (fp == NULL) { printf("Error opening file!\n"); return 1; }
+    struct book b[5];
+    for (int i = 0; i &lt; 5; i++) {
+        scanf("%s %d %f", b[i].name, &amp;b[i].edition, &amp;b[i].price);
+        fprintf(fp, "%s %d %.2f\n", b[i].name, b[i].edition, b[i].price);
+    }
+    fclose(fp);
+    printf("Data written to book.txt successfully.\n");
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Data written to book.txt successfully.</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 6</span></div>
+    </article>
+
+    <!-- 7 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">07</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 7 • Filter &gt;= 60%</div></div></div>
+        <span class="chip">program_35.exe</span>
+      </div>
+      <h2 class="post-title">7. Store Student Marks &amp; Print Percentage &gt;= 60</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp = fopen("student.dat", "w");
+    if (fp == NULL) { printf("Error opening file!\n"); return 1; }
+    int n, m1, m2, m3, m4, m5, total; char name[50], grade[5]; float percentage;
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%s %s %d %d %d %d %d", name, grade, &amp;m1, &amp;m2, &amp;m3, &amp;m4, &amp;m5);
+        total = m1 + m2 + m3 + m4 + m5; percentage = total / 5.0;
+        fprintf(fp, "%s %s %d %d %d %d %d %d %.2f\n", name, grade, m1, m2, m3, m4, m5, total, percentage);
+    }
+    fclose(fp);
+    fp = fopen("student.dat", "r");
+    printf("\nStudents with percentage &gt;= 60:\n");
+    while (fscanf(fp, "%s %s %d %d %d %d %d %d %f", name, grade, &amp;m1, &amp;m2, &amp;m3, &amp;m4, &amp;m5, &amp;total, &amp;percentage) != EOF) {
+        if (percentage &gt;= 60) printf("%s %s %d %.2f\n", name, grade, total, percentage);
+    }
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 7</span></div>
+    </article>
+
+    <!-- 8 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">08</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 8 • num.txt</div></div></div>
+        <span class="chip">program_36.exe</span>
+      </div>
+      <h2 class="post-title">8. Sort 10 Numbers and Save in "num.txt"</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp; int a[10], i, j, temp;
+    for (i = 0; i &lt; 10; i++) scanf("%d", &amp;a[i]);
+    for (i = 0; i &lt; 9; i++)
+        for (j = i + 1; j &lt; 10; j++)
+            if (a[j] &lt; a[i]) { temp = a[i]; a[i] = a[j]; a[j] = temp; }
+    fp = fopen("num.txt", "w");
+    for (i = 0; i &lt; 10; i++) fprintf(fp, "%d\n", a[i]);
+    fclose(fp);
+    fp = fopen("num.txt", "r");
+    printf("\nSorted numbers stored in num.txt:\n");
+    while (fscanf(fp, "%d", &amp;i) != EOF) printf("%d ", i);
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Sorted numbers stored in num.txt:
+2 234 234 423 545 554 3425 4234 23423 423234</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 8</span></div>
+    </article>
+
+    <!-- 9 -->
+    <article class="post">
+      <div class="post-head">
+        <div class="post-author-wrap"><div class="post-avatar">09</div><div><div class="post-author">Bhabishek Dulal</div><div class="post-meta">Program 9 • emp.txt Search</div></div></div>
+        <span class="chip">program_38.exe</span>
+      </div>
+      <h2 class="post-title">9. Store Employee Records in "emp.txt" &amp; Search by Name</h2>
+      <div class="label">C Source Code</div>
+      <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main() {
+    FILE *fp = fopen("emp.txt", "w");
+    if (fp == NULL) { printf("Error opening file!\n"); return 1; }
+    int n, found = 0; char id[50], name[50], post[50], salary[50], searchName[50];
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%s %s %s %s", id, name, post, salary);
+        fprintf(fp, "%s %s %s %s\n", id, name, post, salary);
+    }
+    fclose(fp);
+    fp = fopen("emp.txt", "r");
+    printf("\nEnter name to search: "); scanf("%s", searchName);
+    while (fscanf(fp, "%s %s %s %s", id, name, post, salary) != EOF) {
+        if (strcmp(name, searchName) == 0) {
+            printf("\nRecord Found: %s %s %s %s\n", id, name, post, salary);
+            found = 1; break;
+        }
+    }
+    if (!found) printf("\nRecord not found!\n");
+    fclose(fp);
+    return 0;
+}</pre>
+      <div class="label">Output (From PDF)</div>
+      <pre class="out-block">Enter name to search: juju
+Record Found: 234 juju head 135446</pre>
+      <div class="post-bar"><span>© Bhabishek Dulal</span><span>Program 9</span></div>
+    </article>
+  </main>
+</body>
+</html>
