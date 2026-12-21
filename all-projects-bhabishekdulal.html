@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEB Computer Science Portal — C Programming Archive | © Bhabishek Dulal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Single-hue blue palette */
+      --blue-950: #0f294a;
+      --blue-900: #163a66;
+      --blue-800: #1d4ed8;
+      --blue-700: #2563eb;
+      --blue-100: #dbeafe;
+      --bg: #eef4fb;
+      --surface: #ffffff;
+      --surface-2: #f4f8fd;
+      --ink: #0f294a;
+      --muted: #3b5b7c;
+      --border: #c5d6e8;
+      --shadow: 0 6px 20px rgba(15, 41, 74, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #071322;
+      --surface: #0d1f36;
+      --surface-2: #132b4a;
+      --ink: #e8f1fb;
+      --muted: #9ab4d0;
+      --border: #203d61;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Educator Watermark */
+    .watermark-web {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 4.1rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: rgba(29, 78, 216, 0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 900;
+      user-select: none;
+    }
+
+    /* Top Utility Strip */
+    .top-strip {
+      background: var(--blue-950);
+      color: #fff;
+      border-bottom: 2px solid var(--blue-700);
+    }
+
+    .top-strip-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    select.lang-select {
+      background: #fff;
+      color: var(--blue-950);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .strip-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .strip-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* OPMCM-Style Single-Blue Masthead */
+    .masthead {
+      background: linear-gradient(90deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--blue-700);
+    }
+
+    .masthead-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--blue-100);
+      color: var(--blue-950);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-align: center;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+
+    .masthead h1 { font-size: 1.52rem; font-weight: 800; line-height: 1.2; }
+    .masthead p { font-size: 0.87rem; opacity: 0.94; margin-top: 4px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf {
+      background: #fff;
+      color: var(--blue-950);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-love {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-love:hover { transform: translateY(-1px); }
+    .btn-love.liked {
+      background: #fff;
+      color: var(--blue-950);
+      border-color: #fff;
+    }
+
+    /* Sticky Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 6px;
+    }
+
+    .nav a:hover {
+      border-color: var(--blue-800);
+      color: var(--blue-800);
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 18px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Overview Card (no side buttons, Original PDFs button inside) */
+    .overview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--blue-800);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .overview h2 { font-size: 1.22rem; font-weight: 800; color: var(--blue-900); margin-bottom: 7px; }
+    html[data-theme="dark"] .overview h2 { color: #bfdbfe; }
+    .overview p { font-size: 0.94rem; line-height: 1.66; color: var(--ink); margin-bottom: 14px; }
+
+    .btn-original-pdf {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--blue-800);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 8px;
+    }
+
+    .btn-original-pdf:hover { background: var(--blue-900); }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--blue-900);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-head h2 { font-size: 1.18rem; font-weight: 800; color: var(--blue-900); }
+    html[data-theme="dark"] .sec-head h2 { color: #bfdbfe; }
+    .sec-head span { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+
+    /* Uniform Single-Blue Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue-800);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blue-800);
+      margin-bottom: 4px;
+    }
+
+    html[data-theme="dark"] .tag { color: #93c5fd; }
+
+    .card-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.52; }
+
+    .card-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--blue-800);
+      color: #fff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 7px;
+    }
+
+    .card-btn:hover { background: var(--blue-900); }
+
+    .footer {
+      max-width: 1140px;
+      margin: 30px auto 0;
+      padding: 18px;
+      background: var(--surface);
+      border-top: 3px solid var(--blue-800);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .pdf-wm { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      .top-strip, .nav, .watermark-web, .btn-pdf, .btn-love, .btn-original-pdf { display: none !important; }
+      .pdf-wm {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-28deg);
+        font-size: 3.2rem;
+        font-weight: 800;
+        color: rgba(29, 78, 216, 0.14);
+        pointer-events: none;
+        z-index: 9999;
+      }
+      body { background: #fff !important; color: #0f294a !important; }
+      .card, .overview { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-web">© Bhabishek Dulal • Educator Edition</div>
+  <div class="pdf-wm">© Bhabishek Dulal • Educator Edition</div>
+
+  <!-- Top Utility Bar: Language & Theme -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span id="stripLabel">Official Study Portal • NEB Computer Science</span>
+      <div class="controls">
+        <label for="langSelect" style="font-weight:700;">Language:</label>
+        <select id="langSelect" class="lang-select" aria-label="Language Switcher">
+          <option value="en">English (UN)</option>
+          <option value="ne">नेपाली (Nepali)</option>
+          <option value="ar">العربية (UN)</option>
+          <option value="zh">中文 (UN)</option>
+          <option value="fr">Français (UN)</option>
+          <option value="es">Español (UN)</option>
+          <option value="ru">Русский (UN)</option>
+        </select>
+        <button class="strip-btn" id="themeBtn" type="button">Dark / Light</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPMCM-Style Single-Blue Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <div class="crest">NEB<br>CS</div>
+        <div>
+          <h1 id="portalTitle">NEB Computer Science All-Projects Portal</h1>
+          <p id="portalSubtitle">C Programming Study Archive for Classes 10, 11 &amp; 12 • © Bhabishek Dulal</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-love" id="loveBtn" type="button" aria-pressed="false">
+          <span id="loveIcon">♡</span>
+          <span id="loveText">Love</span>
+          <span id="loveCount">0</span>
+        </button>
+        <button class="btn-pdf" onclick="window.print()">Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#c-modules">C Programming</a>
+      <a href="#structure-section">Structure</a>
+      <a href="#web-db">Web, SQL &amp; Excel</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- Description + Original PDFs Button -->
+    <section class="overview">
+      <h2 id="descHeading">All-Projects C Programming &amp; Lab Portal</h2>
+      <p id="descText">
+        This all-projects website contains all necessary study materials for <strong>C programming across Classes 10, 11, and 12</strong>—including definitions, syntax, advantages and disadvantages, complete lab programs, exact outputs, and exam revision guides—alongside Class 11 and 12 web, database, and spreadsheet modules.
+      </p>
+      <a class="btn-original-pdf" href="https://drive.google.com/drive/folders/1tBrpFCbgEWePPFkH0F4f0xVa7zE4G491" target="_blank" rel="noopener">Original PDFs</a>
+    </section>
+
+    <!-- C Programming Modules -->
+    <div class="sec-head" id="c-modules">
+      <h2>C Programming Modules (Classes 10, 11 &amp; 12)</h2>
+      <span>One-Click Topic Access</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="tag">Class 11 • Basics</div>
+          <div class="card-title">Input / Output Basics</div>
+          <div class="card-desc">Data types, operators, and formatted console I/O.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/i-o-basicInC-bhabishekdulal.html" target="_blank" rel="noopener">Open I/O Guide</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 11 • Control</div>
+          <div class="card-title">Branching Statements</div>
+          <div class="card-desc">if, else-if, nested conditions, and switch-case.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/branchingStatements-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Branching</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 11 • Loops</div>
+          <div class="card-title">Looping in C</div>
+          <div class="card-desc">for, while, do-while, series, and pattern logic.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/looping-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Looping</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 11 • Arrays</div>
+          <div class="card-title">Arrays &amp; Matrices</div>
+          <div class="card-desc">1D arrays, sorting, 2D matrices, and transpose.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/array-in-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Arrays</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 11 • Strings</div>
+          <div class="card-title">Strings in C</div>
+          <div class="card-desc">String functions, palindromes, and sorting.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/string-in-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Strings</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 12 • Modularity</div>
+          <div class="card-title">Functions &amp; Recursion</div>
+          <div class="card-desc">Prototypes, user-defined functions, factorial &amp; Fibonacci.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/functions-in-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Functions</a>
+      </article>
+
+      <article class="card" id="structure-section">
+        <div>
+          <div class="tag">Class 12 • NEB Board</div>
+          <div class="card-title">Structure &amp; Union</div>
+          <div class="card-desc">Structures, arrays of structs, sorting, searching, and unions.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/structure-in-c-bhabishekdulal.html" target="_blank" rel="noopener">Open Structure</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 12 • Memory</div>
+          <div class="card-title">Pointers in C</div>
+          <div class="card-desc">Addresses, dereferencing, array pointers &amp; swapping.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/pointers-bhabishekdulal.html" target="_blank" rel="noopener">Open Pointers</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Class 12 • Storage</div>
+          <div class="card-title">File Handling in C</div>
+          <div class="card-desc">Text and binary files, formatted I/O, and record search.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/file-handling-bhabishekdulal.html" target="_blank" rel="noopener">Open File Handling</a>
+      </article>
+    </div>
+
+    <!-- Web, SQL & Excel -->
+    <div class="sec-head" id="web-db">
+      <h2>Web, Database &amp; Spreadsheet Modules</h2>
+      <span>Additional Study Guides</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="tag">Web Backend</div>
+          <div class="card-title">PHP Study Guide</div>
+          <div class="card-desc">Server-side scripting, forms, and revision deck.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/php-bhabishekdulal.html" target="_blank" rel="noopener">Open PHP Guide</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Web Frontend</div>
+          <div class="card-title">JavaScript &amp; jQuery</div>
+          <div class="card-desc">DOM scripting, events, and interactive notes.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/js-bhabishekdulal.html" target="_blank" rel="noopener">Open JS &amp; jQuery</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Database</div>
+          <div class="card-title">MySQL / SQL Guide</div>
+          <div class="card-desc">Queries, joins, tables, and board exam reference.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/sql-bhabishekdulal.html" target="_blank" rel="noopener">Open SQL Guide</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Spreadsheet</div>
+          <div class="card-title">MS Excel Lab Guide</div>
+          <div class="card-desc">Invoice billing, VAT, grade sheet, and formulas.</div>
+        </div>
+        <a class="card-btn" href="https://bhabishekdulal.github.io/neb-class-11-and-12-lab-reports/ms-excel-bhabishekdulal.html" target="_blank" rel="noopener">Open MS Excel</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div><strong>© Bhabishek Dulal</strong> • NEB Classes 10, 11 &amp; 12 Study Portal</div>
+    <div>bhabishek.feedback.support@gmail.com</div>
+  </footer>
+
+  <script>
+    // Love / Like toggle with local persistence
+    const loveBtn = document.getElementById('loveBtn');
+    const loveIcon = document.getElementById('loveIcon');
+    const loveCount = document.getElementById('loveCount');
+    let loved = localStorage.getItem('neb_portal_loved') === 'true';
+    let count = Number(localStorage.getItem('neb_portal_love_count') || (loved ? 1 : 0));
+
+    function renderLove() {
+      loveBtn.classList.toggle('liked', loved);
+      loveBtn.setAttribute('aria-pressed', String(loved));
+      loveIcon.textContent = loved ? '♥' : '♡';
+      loveCount.textContent = String(count);
+    }
+
+    loveBtn.addEventListener('click', () => {
+      loved = !loved;
+      count = Math.max(0, count + (loved ? 1 : -1));
+      localStorage.setItem('neb_portal_loved', String(loved));
+      localStorage.setItem('neb_portal_love_count', String(count));
+      renderLove();
+    });
+    renderLove();
+
+    // Dark / Light mode
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+
+    // Language switcher (English, Nepali + 5 UN languages)
+    const i18n = {
+      en: {
+        strip: 'Official Study Portal • NEB Computer Science',
+        title: 'NEB Computer Science All-Projects Portal',
+        sub: 'C Programming Study Archive for Classes 10, 11 & 12 • © Bhabishek Dulal',
+        descH: 'All-Projects C Programming & Lab Portal',
+        love: 'Love'
+      },
+      ne: {
+        strip: 'अध्ययन पोर्टल • NEB कम्प्युटर विज्ञान',
+        title: 'NEB कम्प्युटर विज्ञान सम्पूर्ण परियोजना पोर्टल',
+        sub: 'कक्षा १०, ११ र १२ का लागि सी प्रोग्रामिङ अध्ययन संग्रह • © अभिषेक दुलाल',
+        descH: 'सम्पूर्ण सी प्रोग्रामिङ तथा ल्याब पोर्टल',
+        love: 'मन पराइयो'
+      },
+      ar: {
+        strip: 'بوابة الدراسة • علوم الحاسوب NEB',
+        title: 'بوابة مشاريع علوم الحاسوب لصفوف NEB',
+        sub: 'أرشيف برمجة C للصفوف 10 و11 و12 • © Bhabishek Dulal',
+        descH: 'بوابة جميع مشاريع برمجة C والمختبرات',
+        love: 'أعجبني'
+      },
+      zh: {
+        strip: '学习门户 • NEB 计算机科学',
+        title: 'NEB 计算机科学全项目门户',
+        sub: '10、11、12 年级 C 语言学习档案 • © Bhabishek Dulal',
+        descH: 'C 语言编程与实验全项目门户',
+        love: '喜欢'
+      },
+      fr: {
+        strip: 'Portail d’Étude • Informatique NEB',
+        title: 'Portail des Projets Informatiques NEB',
+        sub: 'Archives C pour Classes 10, 11 & 12 • © Bhabishek Dulal',
+        descH: 'Portail Complet de Programmation C',
+        love: 'J’aime'
+      },
+      es: {
+        strip: 'Portal de Estudio • Informática NEB',
+        title: 'Portal de Proyectos de Informática NEB',
+        sub: 'Archivo de C para Grados 10, 11 y 12 • © Bhabishek Dulal',
+        descH: 'Portal Integral de Programación en C',
+        love: 'Me gusta'
+      },
+      ru: {
+        strip: 'Учебный портал • Информатика NEB',
+        title: 'Портал проектов по информатике NEB',
+        sub: 'Архив C для 10, 11 и 12 классов • © Bhabishek Dulal',
+        descH: 'Учебный портал по программированию на C',
+        love: 'Нравится'
+      }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    langSelect.addEventListener('change', () => {
+      const pack = i18n[langSelect.value] || i18n.en;
+      document.getElementById('stripLabel').textContent = pack.strip;
+      document.getElementById('portalTitle').textContent = pack.title;
+      document.getElementById('portalSubtitle').textContent = pack.sub;
+      document.getElementById('descHeading').textContent = pack.descH;
+      document.getElementById('loveText').textContent = pack.love;
+      document.documentElement.dir = langSelect.value === 'ar' ? 'rtl' : 'ltr';
+    });
+  </script>
+</body>
+</html>
